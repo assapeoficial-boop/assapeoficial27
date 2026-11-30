@@ -1,16 +1,608 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASSAPE | Gestão Institucional - Gestão | Associação de Surdos do Sertão do Araripe - PE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--blue:#174b3b;--blue-light:#2f7b61;--gold:#d6a642;--bg:#f3f4f6;--white:#fff;--text:#1f2937;--muted:#6b7280;--green:#10b981;--red:#ef4444;--border:#e5e7eb}
+    *{box-sizing:border-box}
+    body,button,input,select,textarea{font-family:"Inter",sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text);font-size:14px}
+    button,input,select,textarea{font-size:14px}button{cursor:pointer}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .app{min-height:100vh}
+    aside.sidebar{width:254px;background:var(--blue);color:#fff;position:fixed;inset:0 auto 0 0;z-index:20;display:flex;flex-direction:column;padding:28px 16px;overflow-y:auto}
+    .brand{padding:5px 12px 25px;border-bottom:1px solid rgba(255,255,255,.16)}
+    .brand-mark{display:flex;align-items:center;gap:10px;color:#f59e0b;font-weight:800;font-size:22.3331px;letter-spacing:.08em;text-transform:uppercase;text-align:start;direction:ltr;line-height:1.231;line-height:round(down, 1.231em, 1px);font-family:'YAFdJvSyp_k,3';margin-bottom:16px}
+    .brand h1{font-size:19px;line-height:1.35;color:var(--gold);margin:0;font-weight:800}
+    .brand p{font-size:12px;color:#bfcef5;margin:12px 0 0}
+    .nav-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#9fb4e8;font-weight:700;margin:25px 13px 11px}
+    nav{display:grid;gap:4px}.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;border:0;border-radius:10px;background:transparent;color:#dbe6ff;text-align:left;font-weight:600}
+    .nav-btn svg{width:18px;height:18px;flex:none}.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.15);color:#fff}.nav-btn.active{box-shadow:inset 3px 0 0 var(--gold)}
+    .sidebar-bottom{margin-top:auto;padding:17px 12px 0;border-top:1px solid rgba(255,255,255,.16);color:#aabded;font-size:11px;line-height:1.6}
+    main{margin-left:254px;min-height:100vh}
+    header.topbar{height:78px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 42px;gap:15px}
+    .header-left{display:flex;align-items:center;gap:14px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700;margin:0 0 4px}.topbar h2{font-size:18px;margin:0;font-weight:700}
+    .header-badge{display:flex;align-items:center;gap:8px;color:var(--blue);background:#eff6ff;padding:9px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}.header-badge svg{width:15px;height:15px}
+    .menu-toggle{display:none;border:1px solid var(--border);background:#fff;border-radius:9px;padding:9px;color:var(--blue)}
+    .content{max-width:1440px;padding:36px 42px 64px;margin:auto}.section{display:none}.section.active{display:block}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:25px}.section-head h2{font-size:27px;letter-spacing:-.03em;margin:0 0 6px}.section-head p{color:var(--muted);margin:0;line-height:1.5}
+    .primary-btn{border:0;background:var(--blue);color:#fff;padding:11px 16px;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.primary-btn:hover{background:#2547a4}.primary-btn:disabled,.secondary-btn:disabled{opacity:.6;cursor:wait}.primary-btn svg{width:17px;height:17px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:26px}
+    .kpi-card,.panel{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 2px 9px rgba(31,41,55,.025)}.kpi-card{padding:22px;min-height:145px}
+    .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.kpi-label{font-size:12px;font-weight:600;color:var(--muted)}
+    .kpi-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#eff6ff;color:var(--blue-light)}.kpi-icon svg{width:18px;height:18px}.kpi-icon.green{background:#ecfdf5;color:var(--green)}.kpi-icon.gold{background:#fffbeb;color:var(--gold)}.kpi-icon.red{background:#fef2f2;color:var(--red)}
+    .kpi-number{font-size:31px;line-height:1;font-weight:800;margin:21px 0 6px}.kpi-note{font-size:11px;color:var(--muted)}
+    .panel{padding:24px;margin-bottom:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.panel h3{font-size:16px;margin:0}.panel-subtitle{font-size:12px;color:var(--muted);margin:5px 0 0}
+    .text-btn{border:0;background:none;color:var(--blue-light);font-weight:700;padding:5px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:650px}#members-list table{min-width:760px}#finance-list table{min-width:1700px}#archive-list table,#admin-list table{min-width:900px}
+    th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#f9fafb}th,td{padding:14px 15px;border-bottom:1px solid var(--border)}tr:last-child td{border-bottom:0}td{font-size:13px;vertical-align:middle}
+    .row-title{font-weight:700;color:var(--text)}.row-desc{font-size:11px;color:var(--muted);margin-top:4px;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .status{display:inline-block;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;background:#eff6ff;color:#1d4ed8}.status-planejada{color:#92400e;background:#fffbeb}.status-concluida,.status-ativo,.status-aprovado{color:#047857;background:#ecfdf5}.status-atencao,.status-inativo,.status-pendente{color:#b91c1c;background:#fef2f2}.status-pago{color:#047857;background:#ecfdf5}.dues-history{border-top:1px solid var(--border);margin-top:24px;padding-top:24px}.dues-history .panel-head{flex-wrap:wrap}.dues-actions{display:flex;gap:6px;flex-wrap:wrap}.dues-actions button{font-size:11px}.dues-actions .pay{color:#047857;border-color:#a7f3d0}.dues-actions .unpay{color:#b91c1c;border-color:#fecaca}
+    .row-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.member-actions{position:relative}.member-more{min-width:32px;min-height:32px;font-size:20px;line-height:1;font-weight:700}.member-menu{position:fixed;z-index:35;min-width:145px;padding:5px;background:#fff;border:1px solid var(--border);border-radius:9px;box-shadow:0 8px 25px rgba(31,41,55,.16)}.member-menu button{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:6px;padding:9px 11px;color:var(--text);font-weight:600}.member-menu button:hover,.member-menu button:focus-visible{background:#eff6ff}.member-menu .delete-row{color:#b91c1c}.icon-btn{border:1px solid var(--border);background:white;border-radius:7px;padding:7px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center}.icon-btn:hover{color:var(--blue);border-color:#bfdbfe}.icon-btn.danger:hover{color:var(--red);border-color:#fecaca}.icon-btn svg{width:15px;height:15px}.preview-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:80;display:flex;align-items:center;justify-content:center;padding:18px}.preview-backdrop[hidden]{display:none}.preview-modal{width:min(100%,1000px);height:min(92vh,900px);background:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.3)}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}.preview-head h3{margin:0;font-size:16px;overflow-wrap:anywhere}.preview-content{flex:1;min-height:0;background:#f1f5f9;display:flex;align-items:center;justify-content:center;overflow:auto;padding:12px}.preview-content img{max-width:100%;max-height:100%;object-fit:contain}.preview-content iframe{width:100%;height:100%;border:0;background:white}.preview-content .preview-note{padding:24px;text-align:center;color:var(--muted)}
+    .empty{padding:35px 18px;text-align:center;color:var(--muted);line-height:1.6}.empty svg{display:block;width:28px;height:28px;margin:0 auto 12px;color:#9ca3af}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#374151}
+    input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:var(--text);padding:11px 12px;outline:none}textarea{resize:vertical;min-height:86px}input:focus,select:focus,textarea:focus{border-color:var(--blue-light)}
+    .form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:21px}.secondary-btn{border:1px solid var(--border);background:#fff;padding:10px 15px;border-radius:9px;color:var(--text);font-weight:600}
+    [hidden]{display:none!important}.notice{min-height:20px;color:var(--muted);font-size:12px;margin-top:14px}.notice.error{color:#b91c1c}.notice.success{color:#047857}
+    .confirm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.confirm span{font-size:11px;color:var(--red);font-weight:700}.confirm button{border:0;background:#fef2f2;color:#b91c1c;border-radius:6px;padding:6px;font-weight:700;font-size:11px}.confirm button:last-child{background:#f3f4f6;color:var(--muted)}
+    .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}.toolbar select,.toolbar input[type=date]{width:auto;min-width:155px}.search-box{position:relative;flex:1;min-width:210px}.search-box svg{position:absolute;left:12px;top:12px;width:17px;height:17px;color:var(--muted)}.search-box input{padding-left:38px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.backdrop{display:none}.doc-link{color:var(--blue);font-weight:700;text-decoration:none}.doc-link:hover{text-decoration:underline}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+    @media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){aside.sidebar{transform:translateX(-100%);transition:transform .2s ease}.sidebar.open{transform:translateX(0)}.backdrop.show{display:block;position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:19}main{margin-left:0}.menu-toggle{display:block}header.topbar{height:70px;padding:0 20px}.content{padding:26px 20px 50px}.header-badge{display:none}.section-head h2{font-size:23px}}
+    @media(max-width:520px){.kpi-grid{gap:10px}.kpi-card{padding:16px;min-height:132px}.kpi-number{font-size:25px}.section-head{align-items:flex-start;flex-wrap:wrap}.section-head .primary-btn{font-size:12px;padding:10px}.form-grid{grid-template-columns:1fr}.panel{padding:18px}.toolbar select,.toolbar input[type=date]{width:100%}}
+  </style>
+  <style>
+  .org-chart{padding:18px 10px 26px;overflow-x:auto}
+  .org-row{display:flex;justify-content:center;gap:28px;min-width:620px}
+  .org-node{width:230px;min-height:76px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(31,41,55,.08);text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .org-role{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-light);font-weight:800;margin-bottom:7px}
+  .org-name{font-weight:800;color:var(--text);font-size:15px}
+  .org-line{width:2px;height:24px;background:var(--border);margin:0 auto}
+  .org-spacer{height:24px}
+  .org-columns{display:grid;grid-template-columns:repeat(2,minmax(230px,1fr));gap:70px;min-width:550px;max-width:760px;margin:0 auto}
+  .org-column{display:flex;flex-direction:column;align-items:center}
+  .org-column .org-node{width:100%}
+  .org-empty{text-align:center;padding:28px;color:var(--muted);border:1px dashed var(--border);border-radius:12px}
+  .org-empty-node{border-style:dashed;box-shadow:none}
+  @media(max-width:700px){.org-columns{gap:24px}.org-node{width:210px}}
+</style>
+  <style>
+  /* Financeiro: hierarquia visual e filtros agrupados */
+  .finance-summary-heading{margin:0 0 14px}.finance-summary-heading h3{margin:0;font-size:17px}.finance-summary-heading p{margin:5px 0 0;color:var(--muted);font-size:12px}.finance-summary-grid{margin-bottom:24px}.finance-kpi{min-height:142px}.finance-kpi .kpi-number{font-size:clamp(22px,2vw,30px);font-variant-numeric:tabular-nums}.finance-kpi .kpi-note{margin-top:8px}.finance-section-panel{margin-bottom:24px;padding:24px}.finance-panel-heading{align-items:center;gap:16px;margin-bottom:20px}.finance-panel-heading h3{font-size:18px;margin:0}.finance-panel-heading .secondary-btn{white-space:nowrap}.dues-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}.dues-kpis article{border:1px solid var(--border);background:#f9fafb;border-radius:10px;padding:15px;min-width:0}.dues-kpis span{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:8px}.dues-kpis strong{font-size:21px;display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.dues-kpis article:nth-child(1) strong,.dues-kpis article:nth-child(3) strong{color:#047857}.dues-kpis article:nth-child(2) strong,.dues-kpis article:nth-child(4) strong{color:#b45309}.finance-filters{display:grid;gap:12px;align-items:end;margin:0 0 18px;padding:16px;background:#f9fafb;border:1px solid var(--border);border-radius:10px}.dues-filters{grid-template-columns:minmax(200px,1.6fr) repeat(3,minmax(145px,1fr))}.ledger-filters{grid-template-columns:minmax(210px,1.5fr) repeat(4,minmax(135px,1fr))}.filter-field{display:flex;flex-direction:column;gap:7px;min-width:0}.filter-field label{font-size:12px;color:#4b5563}.filter-field input,.filter-field select{width:100%;min-width:0}.finance-filters .search-box{min-width:0;display:flex;flex-direction:column;gap:7px}.finance-filters .search-box svg{top:auto;bottom:12px}.finance-filters .search-box input{padding-left:38px}.dues-count-label{margin:0 0 12px}.finance-ledger-panel #finance-list{margin-top:8px}#finance-list .table-wrap{border:1px solid var(--border);border-radius:10px}#finance-list table{min-width:1150px}#finance-list th{white-space:nowrap}#finance-list td{white-space:nowrap}.finance-ledger-panel .panel-head{margin-bottom:16px}
+  @media(max-width:1100px){.dues-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ledger-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dues-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.finance-section-panel{padding:16px}.finance-panel-heading{align-items:flex-start;flex-wrap:wrap}.finance-panel-heading .secondary-btn{width:100%}.dues-filters,.ledger-filters{grid-template-columns:1fr}.dues-kpis article{padding:12px}.dues-kpis strong{font-size:18px}.finance-summary-grid{margin-bottom:18px}}
+</style>
+ </head>
+ <body>
+  <div class="app">
+   <div id="backdrop" class="backdrop"></div>
+   <aside id="sidebar" class="sidebar canva-sidebar">
+    <div class="brand">
+     <div class="brand-mark">
+      <span style="display:contents"><span style="font-weight:800;font-kerning:normal;color:#f59e0b;text-align:start;direction:ltr;text-transform:uppercase;letter-spacing:0.08em;font-size:40.9993px;line-height:1.209;line-height:round(down, 1.209em, 1px);font-family:'YAFdJvSyp_k,3'">ASSApe</span></span>
+     </div>
+     <h1>Associação de Surdos do Sertão do Araripe</h1>
+     <p>Gestão institucional · Pernambuco</p>
+    </div>
+    <p class="nav-label">Área de gestão</p>
+    <nav aria-label="Navegação principal" class="canva-menu">
+     <button type="button" class="nav-btn canva-button active" data-section="overview" aria-current="page"><i data-lucide="layout-dashboard"></i> Visão geral</button> <button type="button" class="nav-btn canva-button" data-section="activities"><i data-lucide="clipboard-list"></i> Atividades</button> <button type="button" class="nav-btn canva-button" data-section="agenda"><i data-lucide="calendar-days"></i> Agenda</button> <button type="button" class="nav-btn canva-button" data-section="members"><i data-lucide="users"></i> Associados</button> <button type="button" class="nav-btn canva-button" data-section="admin"><i data-lucide="settings"></i> Administração</button> <button type="button" class="nav-btn canva-button" data-section="accounts"><i data-lucide="user-round-cog"></i> Gerenciar contas</button> <button type="button" class="nav-btn canva-button" data-section="finance"><i data-lucide="wallet"></i> Financeiro</button> <button type="button" class="nav-btn canva-button" data-section="archive"><i data-lucide="folder-open"></i> Arquivo</button> <button type="button" class="nav-btn canva-button" data-section="notes"><i data-lucide="notebook-pen"></i> Anotações</button> <button type="button" class="nav-btn canva-button" data-section="org"><i data-lucide="network"></i> Organograma</button>
+    </nav>
+    <div class="sidebar-bottom">Organização, inclusão e fortalecimento da comunidade surda no Sertão do Araripe.</div>
+   </aside>
+   <main>
+    <header class="topbar canva-header">
+     <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle canva-button" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><i data-lucide="menu"></i></button>
+      <div>
+       <p class="eyebrow">Painel administrativo</p>
+       <h2 id="header-title">Painel de Controle</h2>
+      </div>
+     </div>
+    </header>
+    <div class="content">
+     <section id="overview" class="section canva-section active" aria-labelledby="overview-title">
+      <div class="section-head">
+       <div>
+        <h2 id="overview-title">Visão geral</h2>
+        <p>Acompanhe o andamento das ações da associação.</p>
+       </div>
+       <button class="primary-btn canva-button" id="overview-add" type="button"><i data-lucide="plus"></i> Nova atividade</button>
+      </div>
+      <div class="kpi-grid">
+       <article class="kpi-card canva-card">
+        <div class="kpi-top">
+         <span class="kpi-label">Total de atividades</span><span class="kpi-icon"><i data-lucide="layers-3"></i></span>
+        </div>
+        <div class="kpi-number" id="kpi-total">0</div>
+        <div class="kpi-note">Registros cadastrados</div>
+       </article>
+       <article class="kpi-card canva-card">
+        <div class="kpi-top">
+         <span class="kpi-label">Em andamento</span><span class="kpi-icon gold"><i data-lucide="clock-3"></i></span>
+        </div>
+        <div class="kpi-number" id="kpi-progress">0</div>
+        <div class="kpi-note">Ações em execução</div>
+       </article>
+       <article class="kpi-card canva-card">
+        <div class="kpi-top">
+         <span class="kpi-label">Concluídas</span><span class="kpi-icon green"><i data-lucide="circle-check"></i></span>
+        </div>
+        <div class="kpi-number" id="kpi-done">0</div>
+        <div class="kpi-note">Ações finalizadas</div>
+       </article>
+       <article class="kpi-card canva-card">
+        <div class="kpi-top">
+         <span class="kpi-label">Precisam de atenção</span><span class="kpi-icon red"><i data-lucide="triangle-alert"></i></span>
+        </div>
+        <div class="kpi-number" id="kpi-alert">0</div>
+        <div class="kpi-note">Pendências sinalizadas</div>
+       </article>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head">
+        <div>
+         <h3>Atividades recentes</h3>
+         <p class="panel-subtitle">Últimos registros da gestão</p>
+        </div>
+        <button class="text-btn canva-button" id="view-all" type="button">Ver todas →</button>
+       </div>
+       <div id="recent-list"></div>
+      </div>
+     </section>
+     <section id="activities" class="section canva-section" aria-labelledby="activities-title" hidden>
+      <div class="section-head">
+       <div>
+        <h2 id="activities-title">Atividades</h2>
+        <p>Organize projetos, encontros e ações da associação.</p>
+       </div>
+       <button class="primary-btn canva-button" id="add-activity" type="button"><i data-lucide="plus"></i> Nova atividade</button>
+      </div>
+      <div id="form-panel" class="panel form-panel canva-panel" hidden>
+       <div class="panel-head">
+        <div>
+         <h3 id="form-title">Nova atividade</h3>
+         <p class="panel-subtitle">Preencha as informações para registrar a ação.</p>
+        </div>
+       </div>
+       <form id="activity-form">
+        <div class="form-grid">
+         <div class="field full">
+          <label for="activity-title">Nome da atividade *</label><input id="activity-title" maxlength="100" required placeholder="Ex.: Encontro da comunidade surda">
+         </div>
+         <div class="field">
+          <label for="activity-category">Categoria *</label><select id="activity-category" required><option value="">Selecione</option><option>Evento</option><option>Projeto</option><option>Reunião</option><option>Formação</option><option>Outra ação</option></select>
+         </div>
+         <div class="field">
+          <label for="activity-date">Data prevista *</label><input id="activity-date" type="date" required>
+         </div>
+         <div class="field">
+          <label for="activity-status">Status *</label><select id="activity-status" required><option>Planejada</option><option>Em andamento</option><option>Concluída</option><option>Precisa de atenção</option></select>
+         </div>
+         <div class="field">
+          <label for="activity-owner">Equipe ou área responsável</label><input id="activity-owner" maxlength="80" placeholder="Ex.: Coordenação de eventos">
+         </div>
+         <div class="field full">
+          <label for="activity-description">Descrição</label><textarea id="activity-description" maxlength="500" placeholder="Detalhes importantes sobre a atividade"></textarea>
+         </div>
+        </div>
+        <div class="form-actions">
+         <button type="button" id="cancel-form" class="secondary-btn canva-button">Cancelar</button><button type="submit" id="save-button" class="primary-btn canva-button"><i data-lucide="save"></i> Salvar atividade</button>
+        </div>
+       </form>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head">
+        <div>
+         <h3>Lista de atividades</h3>
+         <p class="panel-subtitle" id="list-count">0 registros</p>
+        </div>
+       </div>
+       <div class="toolbar">
+        <div class="search-box">
+         <i data-lucide="search"></i><label for="activity-search" class="sr-only">Buscar atividades</label><input id="activity-search" placeholder="Buscar atividade ou equipe">
+        </div>
+        <label for="status-filter" class="sr-only">Filtrar por status</label><select id="status-filter"><option value="">Todos os status</option><option>Planejada</option><option>Em andamento</option><option>Concluída</option><option>Precisa de atenção</option></select>
+       </div>
+       <div id="activities-list"></div>
+      </div>
+     </section>
+     <section id="agenda" class="section canva-section" aria-labelledby="agenda-title" hidden>
+      <div class="section-head">
+       <div>
+        <h2 id="agenda-title">Agenda</h2>
+        <p>Consulte as atividades programadas por data.</p>
+       </div>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head">
+        <div>
+         <h3>Próximas datas e registros</h3>
+         <p class="panel-subtitle">Cronograma das ações cadastradas</p>
+        </div>
+       </div>
+       <div id="agenda-list"></div>
+      </div>
+     </section>
+     <section id="members" class="section canva-section" aria-labelledby="members-title" hidden>
+      <div class="section-head">
+       <div>
+        <h2 id="members-title">Associados</h2>
+        <p>Cadastre, pesquise e acompanhe os associados da ASSAPE.</p>
+       </div>
+       <button type="button" class="primary-btn canva-button new-record" data-kind="member"><i data-lucide="plus"></i> Novo associado</button>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head">
+        <div>
+         <h3>Cadastro de associados</h3>
+         <p id="members-count" class="panel-subtitle">0 registros</p>
+        </div>
+       </div>
+       <div class="toolbar">
+        <div class="search-box">
+         <i data-lucide="search"></i><label class="sr-only" for="members-search">Buscar associados</label><input id="members-search" placeholder="Buscar nome, email ou categoria">
+        </div>
+        <label class="sr-only" for="members-status">Filtrar status dos associados</label><select id="members-status"><option value="">Todos os status</option><option>Ativo</option><option>Inativo</option><option>Pendente</option></select><label class="sr-only" for="members-category">Filtrar categoria dos associados</label><select id="members-category"><option value="">Todas as categorias</option><option>Efetivo</option><option>Colaborador</option><option>Honorário</option></select>
+       </div>
+       <div id="members-list"></div>
+      </div>
+     </section>
+     <section id="admin" class="section canva-section" aria-labelledby="admin-title" hidden>
+      <div class="section-head">
+       <div>
+        <h2 id="admin-title">Administração</h2>
+        <p>Organize usuários, cargos, permissões descritivas e atividades administrativas.</p>
+       </div>
+       <button type="button" class="primary-btn canva-button new-record" data-kind="user"><i data-lucide="plus"></i> Novo usuário</button>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head">
+        <div>
+         <h3>Usuários e permissões</h3>
+         <p id="admin-count" class="panel-subtitle">0 registros</p>
+        </div>
+       </div>
+       <p class="hint">Cadastre o nome e atribua um cargo. O Organograma será atualizado automaticamente com os registros ativos.</p>
+       <div class="toolbar">
+        <div class="search-box">
+         <i data-lucide="search"></i><label class="sr-only" for="admin-search">Buscar usuários</label><input id="admin-search" placeholder="Buscar nome, cargo ou permissão">
+        </div>
+        <label class="sr-only" for="admin-role">Filtrar cargos</label><select id="admin-role"><option value="">Todos os cargos</option><option>Presidente</option><option>Vice-presidente</option><option>Assessor Especial</option><option>Diretor Administrativo</option><option>Diretor Administrativo Adjunto</option><option>Diretor Financeiro</option><option>Diretor Financeiro Adjunto</option></select>
+       </div>
+       <div id="admin-list"></div>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head">
+        <div>
+         <h3>Atividades administrativas</h3>
+         <button type="button" class="text-btn canva-button new-record" data-kind="admin-task">+ Nova atividade</button>
+        </div>
+        <div id="admin-tasks-list"></div>
+       </div>
+      </div>
+     </section>
+     <section id="accounts" class="section canva-section" aria-labelledby="accounts-title" hidden>
+      <div class="section-head"><div><h2 id="accounts-title">Gerenciar contas</h2><p>Crie convites individuais para a equipe da ASSAPE.</p></div></div>
+      <div class="panel canva-panel">
+       <div class="panel-head"><div><h3>Adicionar usuário</h3><p class="panel-subtitle">O sistema gera um link e um PIN temporário para compartilhar pessoalmente.</p></div></div>
+       <form id="account-create-form">
+        <div class="form-grid">
+         <div class="field"><label for="account-name">Nome completo</label><input id="account-name" autocomplete="name" placeholder="Nome do usuário" required></div>
+         <div class="field"><label for="account-email">E-mail</label><input id="account-email" type="email" autocomplete="email" placeholder="usuario@exemplo.com" required></div>
+         <div class="field"><label for="account-role">Cargo</label><select id="account-role" required><option value="">Selecione o cargo</option><option>Presidente</option><option>Vice-presidente</option><option>Secretário(a)</option><option>Tesoureiro(a)</option><option>Diretor(a)</option><option>Associado(a)</option><option>Outro</option></select></div>
+        </div>
+        <div class="form-actions"><button id="account-create-submit" type="submit" class="primary-btn"><i data-lucide="user-plus"></i> Gerar convite</button></div>
+       </form>
+       <p id="account-create-status" class="notice" role="status" aria-live="polite">Somente o superadministrador pode gerar convites.</p>
+       <div id="account-invite-result" class="notice" hidden>
+        <p><strong>Convite criado. Compartilhe os dados abaixo com o usuário:</strong></p>
+        <p>Link de acesso: <a id="account-invite-link" class="doc-link" href="#" target="_blank" rel="noopener">Abrir convite</a></p>
+        <p>PIN temporário: <strong id="account-invite-pin"></strong></p>
+        <p>Válido por 24 horas.</p>
+       </div>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head"><div><h3>Controle de acesso</h3><p class="panel-subtitle">Próxima etapa de integração</p></div></div>
+       <p class="hint">Os convites são individuais e expiram em 24 horas. A consulta, o bloqueio e a renovação de PIN serão adicionados após a conclusão dos testes do serviço seguro.</p>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head"><div><h3>Administrador responsável</h3><p class="panel-subtitle">Responsável principal pelo gerenciamento de acessos</p></div></div>
+       <p><strong>ASSAPE — Superadministrador</strong></p><p><i data-lucide="mail"></i> assape.oficial@gmail.com</p>
+      </div>
+     </section>
+     <section id="finance" class="section canva-section" aria-labelledby="finance-title" hidden>
+      <div class="section-head finance-page-head">
+       <div>
+        <h2 id="finance-title">Financeiro</h2>
+        <p>Controle de receitas, despesas, mensalidades e movimentações financeiras da associação.</p>
+       </div>
+       <button type="button" id="finance-add" class="primary-btn canva-button" aria-haspopup="dialog" aria-controls="record-modal"><i data-lucide="plus"></i> Novo registro</button>
+      </div>
+      <div class="finance-summary-heading"><h3>Resumo financeiro</h3><p>Valores de receitas e despesas conforme os filtros selecionados abaixo.</p></div>
+      <div class="kpi-grid finance-summary-grid">
+       <article class="kpi-card canva-card finance-kpi income-kpi"><div class="kpi-top"><span class="kpi-label">Total de receitas</span><span class="kpi-icon green"><i data-lucide="trending-up"></i></span></div><div class="kpi-number" id="finance-income">R$ 0,00</div><div class="kpi-note">Entradas registradas</div></article>
+       <article class="kpi-card canva-card finance-kpi expense-kpi"><div class="kpi-top"><span class="kpi-label">Total de despesas</span><span class="kpi-icon red"><i data-lucide="trending-down"></i></span></div><div class="kpi-number" id="finance-expense">R$ 0,00</div><div class="kpi-note">Saídas registradas</div></article>
+       <article class="kpi-card canva-card finance-kpi balance-kpi"><div class="kpi-top"><span class="kpi-label">Saldo do período</span><span class="kpi-icon gold"><i data-lucide="wallet"></i></span></div><div class="kpi-number" id="finance-balance">R$ 0,00</div><div class="kpi-note">Receitas menos despesas</div></article>
+       <article class="kpi-card canva-card finance-kpi count-kpi"><div class="kpi-top"><span class="kpi-label">Movimentações</span><span class="kpi-icon"><i data-lucide="list-check"></i></span></div><div class="kpi-number" id="finance-total">0</div><div class="kpi-note">Registros no período</div></article>
+      </div>
+      <div class="panel canva-panel finance-section-panel" id="dues-panel">
+       <div class="panel-head finance-panel-heading"><div><h3>Mensalidades dos associados</h3><p class="panel-subtitle">Controle de pagamentos mensais, valores recebidos e pendências.</p></div><button type="button" class="secondary-btn canva-button" id="finance-add-due-inline">+ Registrar mensalidade</button></div>
+       <div class="dues-kpis"><article><span>Recebido em mensalidades</span><strong id="dues-paid-total">R$ 0,00</strong></article><article><span>Em aberto</span><strong id="dues-pending-total">R$ 0,00</strong></article><article><span>Pagamentos confirmados</span><strong id="dues-paid-count">0</strong></article><article><span>Pagamentos pendentes</span><strong id="dues-pending-count">0</strong></article></div>
+       <div class="finance-filters dues-filters"><div class="filter-field search-box"><label for="dues-search">Buscar associado</label><i data-lucide="search"></i><input id="dues-search" placeholder="Digite o nome do associado"></div><div class="filter-field"><label for="dues-month">Mês de referência</label><input id="dues-month" type="month"></div><div class="filter-field"><label for="dues-member">Associado</label><select id="dues-member"><option value="">Todos os associados</option></select></div><div class="filter-field"><label for="dues-status">Situação</label><select id="dues-status"><option value="">Todas</option><option>Pago</option><option>Pendente</option></select></div></div>
+       <p class="panel-subtitle dues-count-label" id="dues-count">0 mensalidades</p><div id="dues-list"></div>
+       <div id="dues-history" class="dues-history" hidden><div class="panel-head"><h3 id="dues-history-title">Histórico mensal</h3><button type="button" id="dues-history-close" class="secondary-btn canva-button">Fechar histórico</button></div><div id="dues-history-list"></div></div>
+      </div>
+      <div class="panel canva-panel finance-section-panel finance-ledger-panel">
+       <div class="panel-head finance-panel-heading"><div><h3>Receitas e despesas</h3><p class="panel-subtitle">Registre e consulte doações, contribuições, eventos, projetos e custos operacionais.</p></div></div>
+       <div class="finance-filters ledger-filters"><div class="filter-field search-box"><label for="finance-search">Pesquisar movimentação</label><i data-lucide="search"></i><input id="finance-search" placeholder="Descrição ou categoria"></div><div class="filter-field"><label for="finance-type">Tipo</label><select id="finance-type"><option value="">Receitas e despesas</option><option>Receita</option><option>Despesa</option></select></div><div class="filter-field"><label for="finance-category">Categoria</label><select id="finance-category"><option value="">Todas as categorias</option><option>Contribuições</option><option>Doações</option><option>Eventos</option><option>Projetos</option><option>Operacional</option><option>Outros</option></select></div><div class="filter-field"><label for="finance-from">Data inicial</label><input id="finance-from" type="date"></div><div class="filter-field"><label for="finance-to">Data final</label><input id="finance-to" type="date"></div></div>
+       <div id="finance-list"></div>
+      </div>
+     </section>
+     <section id="archive" class="section canva-section" aria-labelledby="archive-title" hidden>
+      <div class="section-head">
+       <div>
+        <h2 id="archive-title">Arquivo</h2>
+        <p>Guarde documentos diretamente no sistema, selecionando arquivos do seu computador.</p>
+       </div>
+       <button type="button" class="primary-btn canva-button new-record" data-kind="document"><i data-lucide="plus"></i> Novo documento</button>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head">
+        <div>
+         <h3>Documentos</h3>
+         <p id="archive-count" class="panel-subtitle">0 registros</p>
+        </div>
+       </div>
+       <p class="hint">Selecione um arquivo do computador para guardar junto ao registro. Os arquivos são armazenados no sistema; para evitar lentidão, limite cada arquivo a 1,5 MB.</p>
+       <div class="toolbar">
+        <div class="search-box">
+         <i data-lucide="search"></i><label class="sr-only" for="archive-search">Buscar documentos</label><input id="archive-search" placeholder="Buscar nome ou categoria">
+        </div>
+        <label class="sr-only" for="archive-category">Filtrar categoria dos documentos</label><select id="archive-category"><option value="">Todas as categorias</option><option>Atas</option><option>Estatutos</option><option>Ofícios</option><option>Financeiro</option><option>Projetos</option><option>Outros</option></select><label class="sr-only" for="archive-status">Filtrar status dos documentos</label><select id="archive-status"><option value="">Todos os status</option><option>Aprovado</option><option>Pendente</option><option>Arquivado</option></select>
+       </div>
+       <div id="archive-list"></div>
+      </div>
+     </section>
+     <section id="notes" class="section canva-section" aria-labelledby="notes-title" hidden>
+      <div class="section-head"><div><h2 id="notes-title">Anotações</h2><p>Registre ideias, reuniões, pendências e planejamentos da ASSAPE.</p></div><button id="note-new" class="primary-btn canva-button" type="button"><i data-lucide="plus"></i> Nova anotação</button></div>
+      <div class="panel canva-panel"><div class="toolbar"><div class="search-box"><i data-lucide="search"></i><input id="notes-search" placeholder="Buscar anotação"></div><select id="notes-category"><option value="">Todas as categorias</option><option>Reunião</option><option>Planejamento</option><option>Pendência</option><option>Ideia</option><option>Contato</option><option>Outra</option></select></div><div id="notes-list"></div></div>
+      <div id="note-editor" class="panel canva-panel" hidden><div class="panel-head"><h3 id="note-editor-title">Nova anotação</h3></div><form id="note-form"><div class="form-grid"><div class="field"><label for="note-title">Título *</label><input id="note-title" maxlength="120" required></div><div class="field"><label for="note-category-edit">Categoria</label><select id="note-category-edit"><option>Reunião</option><option>Planejamento</option><option>Pendência</option><option>Ideia</option><option>Contato</option><option>Outra</option></select></div><div class="field full"><label for="note-content">Conteúdo *</label><textarea id="note-content" rows="5" maxlength="5000" required placeholder="Escreva sua anotação..."></textarea></div></div><div class="form-actions"><button id="note-cancel" type="button" class="secondary-btn canva-button">Cancelar</button><button type="submit" class="primary-btn canva-button">Salvar anotação</button></div></form></div>
+     </section>
+     <section id="org" class="section canva-section" aria-labelledby="org-title" hidden>
+      <div class="section-head"><div><h2 id="org-title">Organograma</h2><p>Atualizado automaticamente com os nomes e cargos cadastrados em Administração.</p></div></div>
+      <div class="panel canva-panel"><div id="org-chart" class="org-chart"></div></div>
+      
+     </section>
+     <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    </div>
+   </main>
+  </div>
+  <div id="dues-modal" class="modal-backdrop" hidden>
+   <div class="modal panel canva-panel" role="dialog" aria-modal="true" aria-labelledby="dues-form-title">
+    <div class="panel-head">
+     <h2 id="dues-form-title">Nova mensalidade</h2>
+     <button type="button" id="dues-close" class="icon-btn canva-button" aria-label="Fechar"><i data-lucide="x"></i></button>
+    </div>
+    <form id="dues-form">
+     <p id="dues-error" class="notice error" role="alert" hidden></p>
+     <div class="form-grid">
+      <div class="field">
+       <label for="due-associate">Associado *</label><select id="due-associate" required></select>
+      </div>
+      <div class="field">
+       <label for="due-month">Mês de referência *</label><input id="due-month" type="month" required>
+      </div>
+      <div class="field">
+       <label for="due-amount">Valor da mensalidade (R$) *</label><input id="due-amount" type="number" min="0.01" step="0.01" required>
+      </div>
+      <div class="field">
+       <label for="due-date">Data de vencimento *</label><input id="due-date" type="date" required>
+      </div>
+      <div class="field">
+       <label for="due-payment-date">Data de pagamento</label><input id="due-payment-date" type="date">
+      </div>
+      <div class="field">
+       <label for="due-payment-method">Forma de pagamento</label><select id="due-payment-method"><option value="">Selecione</option><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Boleto</option><option>Outro</option></select>
+      </div>
+      <div class="field">
+       <label for="due-status">Status *</label><select id="due-status" required><option>Pendente</option><option>Pago</option></select>
+      </div>
+      <div class="field full">
+       <label for="due-notes">Observações</label><textarea id="due-notes" maxlength="500"></textarea>
+      </div>
+     </div>
+     <div class="form-actions">
+      <button type="button" id="dues-cancel" class="secondary-btn canva-button">Cancelar</button><button type="submit" id="dues-save" class="primary-btn canva-button">Salvar mensalidade</button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <div id="record-modal" class="modal-backdrop" hidden>
+   <div class="modal panel canva-panel" role="dialog" aria-modal="true" aria-labelledby="record-title">
+    <div class="panel-head">
+     <h2 id="record-title">Novo registro</h2>
+     <button id="modal-close" class="icon-btn canva-button" type="button" aria-label="Fechar"><i data-lucide="x"></i></button>
+    </div>
+    <div id="finance-choice" hidden>
+     <p class="hint">Escolha o tipo de lançamento para continuar.</p>
+     <div class="finance-choice-actions">
+      <button type="button" id="choose-due" class="secondary-btn canva-button">Mensalidade de associado</button><button type="button" id="choose-finance" class="secondary-btn canva-button">Receita/Despesa</button>
+     </div>
+     <div class="form-actions">
+      <button type="button" id="choice-cancel" class="secondary-btn canva-button">Cancelar</button>
+     </div>
+    </div>
+    <form id="record-form">
+     <p id="record-error" class="notice error" role="alert" hidden></p>
+     <p id="member-required-hint" class="hint" hidden>Campos com <span class="required-mark">*</span> são obrigatórios. Informe o CEP no formato 00000-000.</p>
+     <div id="record-fields" class="form-grid"></div>
+     <div class="form-actions">
+      <button id="record-cancel" type="button" class="secondary-btn canva-button">Cancelar</button><button id="record-save" type="submit" class="primary-btn canva-button"><i data-lucide="save"></i> Salvar registro</button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <style>
+  #dues-panel{overflow:visible}#dues-panel>.panel-head{position:relative;display:flex;flex-wrap:wrap;align-items:center}.finance-choice-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.finance-choice-actions button{min-height:76px;border-color:#bfcef5;color:var(--blue);font-weight:700;white-space:normal}.finance-choice-actions button:hover{background:#eff6ff}@media(max-width:520px){.finance-choice-actions{grid-template-columns:1fr}}
+  .modal-backdrop{position:fixed;inset:0;z-index:40;background:rgba(17,24,39,.58);display:grid;place-items:center;padding:18px}.modal{width:min(100%,620px);max-height:90vh;overflow-y:auto;margin:0}.modal h2{font-size:19px;margin:0}.required-mark{color:#b91c1c;font-weight:800}.field input:required,.field select:required{border-left:3px solid var(--blue)}
+  @media(max-width:520px){.kpi-number[id^="finance-"]{font-size:18px;overflow-wrap:anywhere}}
+</style>
+
+
+  <style>
+  #notes-list .note-card{border:1px solid var(--border);border-radius:12px;padding:16px;margin:12px 0;background:#fff}#notes-list .note-card h3{margin:0 0 8px;font-size:16px}#notes-list .note-card p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:10px 0;color:#374151}#notes-list .note-meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}#notes-list .note-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}#notes-list .note-actions button{padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}#notes-list .note-actions .danger{color:#b91c1c}
+
+  /* Organograma institucional — visual hierárquico inspirado em organogramas modernos */
+  #org-chart{position:relative;overflow-x:auto;padding:34px 24px 38px;border:0;border-radius:18px;background:radial-gradient(circle at 50% 0%,#f7fbf8 0%,#fff 48%,#f8faf9 100%)}
+  .org-tree{min-width:920px;width:min(100%,1120px);margin:0 auto;display:flex;flex-direction:column;align-items:center}
+  .org-level{position:relative;display:flex;justify-content:center;gap:34px;width:100%}
+  .org-card{position:relative;width:300px;min-height:102px;padding:18px 22px 18px 92px;border:1px solid #dce7e1;border-radius:18px;background:#fff;text-align:left;display:flex;flex-direction:column;justify-content:center;box-shadow:0 9px 26px rgba(18,68,51,.09);transition:.18s ease;box-sizing:border-box}
+  .org-card:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(18,68,51,.14)}
+  .org-avatar{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:#0c5a40;background:#ecf7f1;border:4px solid #38a873;box-shadow:0 3px 10px rgba(18,68,51,.12)}
+  .org-role{font-size:11px;letter-spacing:.075em;font-weight:800;text-transform:uppercase;color:#587067;margin-bottom:7px}
+  .org-name{font-size:16px;line-height:1.25;font-weight:800;color:#152a23}
+  .org-name.empty{font-size:13px;line-height:1.35;font-weight:500;color:#7a8580;font-style:italic}
+  .org-card.top{width:390px;min-height:118px;padding-left:106px;background:linear-gradient(135deg,#075b40,#08734f);border:0;color:#fff;box-shadow:0 15px 34px rgba(7,91,64,.23)}
+  .org-card.top .org-avatar{width:66px;height:66px;left:20px;background:#fff;color:#086343;border-color:#e1b52b;font-size:18px}
+  .org-card.top .org-role{color:#dceee7}.org-card.top .org-name{color:#fff;font-size:21px}.org-card.top .org-name.empty{color:#dceee7}
+  .org-card.second{border-top:4px solid #35a86f}
+  .org-card.advisor{border-top:4px solid #dfad24}
+  .org-card.director{width:330px;border-top:4px solid #08734f;background:linear-gradient(180deg,#fff,#fbfdfc)}
+  .org-card.deputy{width:330px;min-height:90px;border-top:3px solid #8bc6aa;background:#fff}
+  .org-connector{position:relative;background:#b9ccc3;flex:0 0 auto}
+  .org-connector.v{width:2px;height:28px}
+  .org-connector.v.long{height:34px}
+  .org-branch-row{position:relative;display:flex;justify-content:center;gap:150px;width:100%;padding-top:30px}
+  .org-branch-row:before{content:"";position:absolute;top:0;left:calc(50% - 240px);right:calc(50% - 240px);height:2px;background:#b9ccc3}
+  .org-branch-row:after{content:"";position:absolute;top:0;left:50%;width:2px;height:30px;background:#b9ccc3;transform:translateX(-50%)}
+  .org-branch{position:relative;display:flex;flex-direction:column;align-items:center;gap:0}
+  .org-branch:before{content:"";position:absolute;top:-30px;left:50%;width:2px;height:30px;background:#b9ccc3}
+  .org-branch .org-connector.v{height:22px}
+  .org-support-row{position:relative;display:flex;justify-content:center;gap:34px;width:100%}
+  .org-support-row:before{content:"";position:absolute;top:-16px;left:calc(50% - 167px);right:calc(50% - 167px);height:2px;background:#b9ccc3}
+  .org-support-row:after{content:"";position:absolute;top:-16px;left:50%;width:2px;height:16px;background:#b9ccc3}
+  .org-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:30px auto 0;padding-top:18px;border-top:1px solid #edf2ef;width:min(100%,780px);color:#6b7b73;font-size:11px}
+  .org-legend span{display:inline-flex;align-items:center;gap:7px}.org-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.org-legend .gold{background:#dfad24}.org-legend .green{background:#2f9c6b}.org-legend .muted{background:#c8d2ce}
+  @media(max-width:760px){#org-chart{padding:26px 12px 30px}.org-tree{min-width:820px}.org-branch-row{gap:90px}.org-support-row{gap:20px}}
+  @media(max-width:560px){#org-chart{overflow-x:auto}.org-tree{min-width:760px}.org-card{width:280px}.org-card.top{width:340px}.org-card.director,.org-card.deputy{width:280px}.org-branch-row{gap:50px}.org-support-row{gap:12px}}
+  </style>
+
+
+  <div id="file-preview" class="preview-backdrop" hidden>
+   <div class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="preview-head"><h3 id="preview-title">Visualizar documento</h3><button id="preview-close" type="button" class="icon-btn canva-button" aria-label="Fechar visualização"><i data-lucide="x"></i></button></div>
+    <div id="preview-content" class="preview-content"></div>
+   </div>
+  </div>
+  <script>
+  // Fallback persistente: funciona quando o ambiente não fornece dataSdk.
+  // Armazena localmente neste navegador; sincronização entre dispositivos exige backend.
+  {
+    // Força o armazenamento local para o arquivo HTML independente, evitando falha do SDK externo.
+    const STORAGE_KEY='assape-registros-v1'; let listener=null; let memoryRows=[];
+    const read=()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(raw!==null){const v=JSON.parse(raw);if(Array.isArray(v)){memoryRows=v;return v}}}catch{}return memoryRows};
+    const write=rows=>{memoryRows=rows;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(rows))}catch{}try{listener?.(rows)}catch{}return true};
+    window.dataSdk={
+      init:async({onDataChanged}={})=>{listener=onDataChanged;try{listener?.(read())}catch{}return {isOk:true}},
+      getAll:async()=>({isOk:true,data:read()}),
+      create:async row=>{const rows=read();if(row.__clientId){const existing=rows.find(r=>r.__clientId===row.__clientId);if(existing)return {isOk:true,data:existing}}const saved={...row,__backendId:row.__backendId||('local-'+(window.crypto?.randomUUID?.()||Date.now()+Math.random()))};rows.push(saved);write(rows);return {isOk:true,data:saved}},
+      update:async row=>{const rows=read(),i=rows.findIndex(r=>r.__backendId===row.__backendId);if(i<0)return {isOk:false,error:{message:'Registro não encontrado'}};rows[i]={...rows[i],...row};write(rows);return {isOk:true,data:rows[i]}},
+      delete:async row=>{const rows=read(),next=rows.filter(r=>r.__backendId!==row.__backendId);if(next.length===rows.length)return {isOk:false,error:{message:'Registro não encontrado'}};write(next);return {isOk:true}}
+    };
+    window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY){try{listener?.(read())}catch{}}});
+  }
+  const $=id=>document.getElementById(id);
+  const state={rows:[],ready:false,loaded:false,loadError:false,deletingId:null,editing:null,kind:null,activityEditing:null,savingMember:false,pendingMember:null,savingActivity:false,pendingActivityId:null,savingRecord:false,pendingRecordIds:{}};
+  const memberKey=r=>r.member_id||r.__backendId;
+  const rowKey=r=>r.record_type==='member'?memberKey(r):r.__backendId;
+  function reconcileMembers(data){
+    if(!Array.isArray(data)){state.loadError=true;notify('Não foi possível carregar os registros. Os dados exibidos foram mantidos.','error');return}
+    const incomingRaw=data.filter(r=>r&&typeof r.__backendId==='string'&&r.__backendId.length>0);
+    const seenBackend=new Set(),seenClient=new Set();
+    const incoming=incomingRaw.filter(r=>{if(seenBackend.has(r.__backendId))return false;seenBackend.add(r.__backendId);if(r.__clientId){if(seenClient.has(r.__clientId))return false;seenClient.add(r.__clientId)}return true});
+    if((data.length>0&&!incoming.length)||(state.rows.length>0&&!incoming.length&&state.deletingId===null)){state.loadError=true;notify('A leitura retornou vazia inesperadamente. Os registros exibidos foram mantidos; tente novamente.','error');return}
+    if(state.deletingId!==null)return;
+    state.rows=incoming;state.loaded=true;state.loadError=false;render();
+  }
+  const sections={overview:"Visão geral",activities:"Atividades",agenda:"Agenda",members:"Associados",admin:"Administração",accounts:"Gerenciar contas",finance:"Financeiro",archive:"Arquivo",notes:"Anotações",org:"Organograma"};
+  const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const dateText=value=>{if(!value)return "Sem data";const d=new Date(value+"T12:00:00");return Number.isNaN(d.getTime())?"Sem data":new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"short",year:"numeric"}).format(d)};
+  const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+  const money=value=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(value)||0);
+  const validUrl=value=>{try{const u=new URL(value);return u.protocol==="https:"?u.href:""}catch{return ""}};
+  const typeOf=row=>row.record_type||"activity";
+  const rowsOf=kind=>state.rows.filter(r=>typeOf(r)===kind);
+  const term=id=>$(id).value.trim().toLocaleLowerCase("pt-BR");
+  const matches=(r,q,fields)=>!q||fields.some(f=>String(r[f]||"").toLocaleLowerCase("pt-BR").includes(q));
+  function notify(message,type=""){const el=$("notice");el.textContent=message;el.className="notice "+type}
+  function icons(){if(window.lucide)lucide.createIcons()}
+  function closeMemberMenus(){document.querySelectorAll('.member-menu:not([hidden])').forEach(menu=>{menu.hidden=true;menu.previousElementSibling.setAttribute('aria-expanded','false')})}
+  function closeMenu(){$("sidebar").classList.remove("open");$("backdrop").classList.remove("show");$("menu-toggle").setAttribute("aria-expanded","false");$("menu-toggle").setAttribute("aria-label","Abrir menu");closeMemberMenus()}
+  function navigate(key){if(!sections[key])return;Object.keys(sections).forEach(k=>{const el=$(k);el.hidden=k!==key;el.classList.toggle("active",k===key)});document.querySelectorAll(".nav-btn").forEach(btn=>{const active=btn.dataset.section===key;btn.classList.toggle("active",active);if(active)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current")});if(key==="overview"){$("header-title").innerHTML='<span style="display:contents"><span style="font-weight:700;font-kerning:normal">Pa</span><span style="font-weight:700;font-kerning:normal">ine</span><span style="font-weight:700;font-kerning:normal">l d</span><span style="font-weight:700;font-kerning:normal">e</span><span style="font-weight:700;font-kerning:normal"> </span><span style="font-weight:700;font-kerning:normal">Co</span><span style="font-weight:700;font-kerning:normal">ntr</span><span style="font-weight:700;font-kerning:normal">ol</span><span style="font-weight:700;font-kerning:normal">e</span></span>'}else $("header-title").textContent=sections[key];closeMenu();notify("")}
+  function empty(message){return `<div class="empty"><i data-lucide="inbox"></i>${esc(message)}</div>`}
+  const badge=s=>`<span class="status status-${({"Planejada":"planejada","Concluída":"concluida","Precisa de atenção":"atencao","Ativo":"ativo","Inativo":"inativo","Pendente":"pendente","Pago":"pago","Aprovado":"aprovado"}[s]||"default")}">${esc(s||"—")}</span>`;
+  function actions(r){const kind=typeOf(r),member=kind==='member';if(member||kind==='finance')return `<div class="row-actions member-actions" data-row="${esc(member?memberKey(r):r.__backendId)}"><button type="button" class="icon-btn member-more canva-button" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false" title="Mais opções para ${esc(r.title)}">⋮</button><div class="member-menu canva-menu" role="menu" hidden><button type="button" class="edit-row canva-button" role="menuitem">Editar</button><button type="button" class="delete-row canva-button" role="menuitem">Excluir</button></div></div>`;return `<div class="row-actions" data-row="${esc(r.__backendId)}">${kind==="document"?`<button type="button" class="icon-btn preview-row canva-button" aria-label="Visualizar ${esc(r.title)}" title="Visualizar"><i data-lucide="eye"></i></button>`:""}<button type="button" class="icon-btn edit-row canva-button" aria-label="Editar ${esc(r.title)}" title="Editar"><i data-lucide="pencil"></i></button><button type="button" class="icon-btn danger delete-row canva-button" aria-label="Excluir ${esc(r.title)}" title="Excluir"><i data-lucide="trash-2"></i></button></div`}
+  function table(rows,kind,editable=false){
+    if(!rows.length)return empty(!state.loaded?(state.loadError?'Não foi possível carregar os registros. Tente novamente.':'Carregando registros...'):'Nenhum registro para exibir.');
+    const heads={activity:["Atividade","Categoria","Data","Status","Equipe / área"],member:["Nome completo","Contato","Município","Status"],user:["Nome","E-mail","Perfil","Permissões","Status"],"admin-task":["Atividade","Responsável","Data","Categoria","Status"],finance:["ID","Tipo de lançamento","Associado","ID do associado","Mês de referência","Categoria","Descrição","Valor","Data de vencimento","Data de pagamento","Data do lançamento","Forma de pagamento","Status","Observações"],document:["ID","Nome do documento","Categoria","Associado relacionado","Data","Status","Observações"]};
+    const cells={
+      activity:r=>[`<div class="row-title">${esc(r.title)}</div>${r.description?`<div class="row-desc" title="${esc(r.description)}">${esc(r.description)}</div>`:""}`,esc(r.category),dateText(r.date),badge(r.status),esc(r.owner||"—")],
+      member:r=>[`<span class="row-title">${esc(r.title||'—')}</span>`,`<div>${esc(r.phone||'—')}</div>${r.email?`<div class="row-desc">${esc(r.email)}</div>`:''}`,esc(r.city||'—'),badge(r.status)],
+      user:r=>[`<span class="row-title">${esc(r.title||'')}</span>`,esc(r.email||''),esc(r.role||''),esc(r.permissions||''),badge(r.status)],
+      "admin-task":r=>[`<span class="row-title">${esc(r.title)}</span>`,esc(r.owner||"—"),dateText(r.date),esc(r.category||"—"),badge(r.status)],
+      finance:r=>[esc(r.sheet_id||''),esc(r.entry_type||''),esc(r.associate_name||''),esc(r.owner||''),esc(r.reference_month||''),esc(r.category||''),esc(r.title||''),r.amount!==''&&r.amount!=null?money(r.amount):'',r.due_date?dateText(r.due_date):'',r.payment_date?dateText(r.payment_date):'',r.date?dateText(r.date):'',esc(r.payment_method||''),badge(r.status),esc(r.description||'')],
+      document:r=>[esc(r.sheet_id||''),r.file_data?`<a class="doc-link canva-link" href="${esc(r.file_data)}" download="${esc(r.file_name||r.title||'documento')}">${esc(r.file_name||r.title||'Baixar arquivo')}</a>`:validUrl(r.document_url)?`<a class="doc-link canva-link" href="${esc(validUrl(r.document_url))}" target="_blank" rel="noopener noreferrer">${esc(r.title||'Abrir documento')}</a>`:esc(r.title||''),esc(r.category||''),esc(r.owner||''),r.date?dateText(r.date):'',badge(r.status),esc(r.description||'')]
+    };
+    return `<div class="table-wrap"><table class="canva-table"><thead><tr>${heads[kind].map(h=>`<th scope="col">${h}</th>`).join("")}${editable?'<th scope="col">Ações</th>':""}</tr></thead><tbody>${rows.map(r=>`<tr>${cells[kind](r).map(c=>`<td>${c}</td>`).join("")}${editable?`<td>${rowKey(r)?actions(r):''}</td>`:""}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function render(){
+    const activities=rowsOf("activity"),newest=[...activities].sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
+    $("kpi-total").textContent=activities.length;$("kpi-progress").textContent=activities.filter(r=>r.status==="Em andamento").length;$("kpi-done").textContent=activities.filter(r=>r.status==="Concluída").length;$("kpi-alert").textContent=activities.filter(r=>r.status==="Precisa de atenção").length;
+    $("recent-list").innerHTML=table(newest.slice(0,5),"activity");
+    const filtered=newest.filter(r=>(!$("status-filter").value||r.status===$("status-filter").value)&&matches(r,term("activity-search"),["title","owner","category","description"]));
+    $("list-count").textContent=`${filtered.length} ${filtered.length===1?"registro":"registros"}`;$("activities-list").innerHTML=table(filtered,"activity",true);
+    $("agenda-list").innerHTML=table([...activities].sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))),"activity");
+    const members=rowsOf("member").filter(r=>(!$("members-status").value||r.status===$("members-status").value)&&(!$("members-category").value||r.category===$("members-category").value)&&matches(r,term("members-search"),["title","email","phone","category"]));
+    $("members-count").textContent=`${members.length} registros`;$("members-list").innerHTML=table(members,"member",true);
+    const users=rowsOf("user").filter(r=>(!$("admin-role").value||r.role===$("admin-role").value)&&matches(r,term("admin-search"),["title","email","role","permissions"]));
+    $("admin-count").textContent=`${users.length} registros`;$("admin-list").innerHTML=table(users,"user",true);$("admin-tasks-list").innerHTML=table(rowsOf("admin-task"),"admin-task",true);
+    const finance=rowsOf("finance").filter(r=>(!$("finance-type").value||r.entry_type===$("finance-type").value)&&(!$("finance-category").value||r.category===$("finance-category").value)&&(!$("finance-from").value||r.date>=$("finance-from").value)&&(!$("finance-to").value||r.date<=$("finance-to").value)&&matches(r,term("finance-search"),["title","category","description"]));
+    const income=finance.filter(r=>r.entry_type==="Receita").reduce((n,r)=>n+(Number(r.amount)||0),0),expense=finance.filter(r=>r.entry_type==="Despesa").reduce((n,r)=>n+(Number(r.amount)||0),0);
+    $("finance-income").textContent=money(income);$("finance-expense").textContent=money(expense);$("finance-balance").textContent=money(income-expense);$("finance-total").textContent=finance.length;$("finance-list").innerHTML=table(finance,"finance",true);
+    renderDues();
+    const docs=rowsOf("document").filter(r=>(!$("archive-category").value||r.category===$("archive-category").value)&&(!$("archive-status").value||r.status===$("archive-status").value)&&matches(r,term("archive-search"),["title","category","description"]));
+    $("archive-count").textContent=`${docs.length} registros`;$("archive-list").innerHTML=table(docs,"document",true);renderNotes();renderOrg();icons();
+  }
+  function renderNotes(){
+    const target=$("notes-list");
+    if(!target)return;
+    const category=$("notes-category")?.value||"";
+    const search=String($("notes-search")?.value||"").trim().toLowerCase();
+    const notes=rowsOf("note").filter(r=>(!category||r.category===category)&&(!search||String(r.title||"").toLowerCase().includes(search)||String(r.description||r.content||"").toLowerCase().includes(search)));
+    if(!notes.length){target.innerHTML=empty("Nenhuma anotação encontrada.");return;}
+    target.innerHTML=notes.map(r=>'<div class="panel canva-panel" style="margin-bottom:12px"><div class="panel-head"><div><h3>'+esc(r.title||"Sem título")+'</h3><p class="panel-subtitle">'+esc(r.category||"Outra")+(r.date?' · '+dateText(r.date):"")+'</p></div></div><div>'+esc(r.description||r.content||"")+'</div></div>').join("");
+  }
   function renderOrg(){
-    const target=$("org-chart"); if(!target)return;
+    const target=$("org-chart");
+    if(!target)return;
     const users=rowsOf("user").filter(r=>String(r.status||"Ativo").toLowerCase()!=="inativo");
     const find=role=>users.find(r=>String(r.role||"").trim().toLowerCase()===role.toLowerCase());
-    const card=(role,r)=>r?'<div class="org-card"><div class="org-role">'+esc(role)+'</div><div class="org-name">'+esc(r.title||"Sem nome")+'</div></div>':"";
+    const card=(role,r)=>r
+      ? '<div class="org-node"><div class="org-role">'+esc(role)+'</div><div class="org-name">'+esc(r.title||"Sem nome")+'</div></div>'
+      : '<div class="org-node org-empty-node"><div class="org-role">'+esc(role)+'</div><div class="org-name">Não cadastrado</div></div>';
+    if(!users.length){target.innerHTML='<div class="org-empty">Cadastre os responsáveis em Administração para montar o Organograma.</div>';return;}
     const president=find("Presidente"), vice=find("Vice-presidente"), assessor=find("Assessor");
     const admin=find("Diretor administrador"), adjAdmin=find("Adjunto administrador");
     const finance=find("Diretor Financeiro"), adjFinance=find("Adjunto financeiro");
-    if(!users.length){target.innerHTML='<div class="org-empty">Nenhum cargo cadastrado ainda.</div>';return;}
     target.innerHTML=
-      '<div class="org-row">'+card("Presidente",president)+'</div>'+
+      '<div class="org-row org-top">'+card("Presidente",president)+'</div>'+
       '<div class="org-line"></div>'+
-      '<div class="org-row">'+card("Vice-presidente",vice)+card("Assessor",assessor)+'</div>'+
+      '<div class="org-row org-middle">'+card("Vice-presidente",vice)+card("Assessor",assessor)+'</div>'+
       '<div class="org-spacer"></div>'+
       '<div class="org-columns">'+
         '<div class="org-column">'+card("Diretor administrador",admin)+'<div class="org-line"></div>'+card("Adjunto administrador",adjAdmin)+'</div>'+
@@ -29,7 +621,7 @@
   function closeForm(){$("form-panel").hidden=true;state.activityEditing=null;$("activity-form").reset()}
   const configs={
     member:{name:"associado",section:"members",fields:[["title","Nome completo","text",true],["category","Categoria","select",false,["Efetivo","Colaborador","Honorário"]],["birth_date","Data de nascimento","date",true],["street","Logradouro","text",true],["address_number","Número","text",true],["address_extra","Complemento","text",false],["neighborhood","Bairro","text",true],["city","Cidade","text",true],["state","Estado","text",true],["postal_code","CEP","text",true],["phone","Telefone","tel",false],["email","E-mail","email",false],["date","Data de cadastro","date",false],["status","Status","select",true,["Ativo","Inativo","Pendente"]]]},
-    user:{name:"usuário",section:"admin",fields:[["title","Nome","text",true],["email","Email","email",false],["role","Cargo","select",true,["Presidente","Vice-presidente","Assessor Especial","Diretor Administrativo","Diretor Administrativo Adjunto","Diretor Financeiro","Diretor Financeiro Adjunto"]],["permissions","Permissões descritivas","text",false],["status","Status","select",true,["Ativo","Inativo"]]]},
+    user:{name:"usuário",section:"admin",fields:[["title","Nome","text",true],["email","Email","email",false],["role","Cargo","select",true,["Presidente","Vice-presidente","Assessor","Diretor administrador","Adjunto administrador","Diretor Financeiro","Adjunto financeiro"]],["permissions","Permissões descritivas","text",false],["status","Status","select",true,["Ativo","Inativo"]]]},
     "admin-task":{name:"atividade administrativa",section:"admin",fields:[["title","Atividade","text",true],["owner","Responsável","text",false],["date","Data","date",true],["category","Categoria","select",true,["Reunião","Documentação","Planejamento","Outra"]],["status","Status","select",true,["Planejada","Em andamento","Concluída","Precisa de atenção"]],["description","Descrição","textarea",false]]},
     finance:{name:"lançamento",section:"finance",fields:[["entry_type","Tipo","select",true,["Receita","Despesa"]],["category","Categoria","select",true,["Contribuições","Doações","Eventos","Projetos","Operacional","Outros"]],["title","Descrição","text",true],["amount","Valor (R$)","number",true],["date","Data","date",true],["payment_method","Forma de pagamento","select",true,["Pix","Dinheiro","Transferência","Boleto","Cartão","Outro"]],["description","Observações","textarea",false]]},
     document:{name:"documento",section:"archive",fields:[["title","Nome do documento","text",true],["category","Categoria","select",true,["Atas","Estatutos","Ofícios","Financeiro","Projetos","Outros"]],["date","Data do documento","date",false],["status","Status","select",true,["Aprovado","Pendente","Arquivado"]],["local_file","Arquivo do computador","file",false],["description","Descrição","textarea",false]]}
