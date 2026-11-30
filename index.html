@@ -275,19 +275,32 @@
       <div class="section-head">
        <div>
         <h2 id="accounts-title">Gerenciar contas</h2>
-        <p>Área reservada para convites individuais, PINs temporários e controle de acesso dos usuários.</p>
+        <p>Cadastro e controle dos acessos individuais da equipe da ASSAPE.</p>
        </div>
       </div>
       <div class="panel canva-panel">
-       <div class="panel-head"><div><h3>Contas e convites</h3><p class="panel-subtitle">Acesso controlado pelo superadministrador</p></div></div>
-       <p class="hint">O gerenciamento seguro de contas será ativado após a publicação e integração da função de convites no Supabase. Até lá, não compartilhe PINs nem utilize este painel para criar acessos.</p>
-       <div class="notice" role="status">Convites e geração de PIN: aguardando integração segura com o Supabase.</div>
+       <div class="panel-head"><div><h3>Adicionar usuário</h3><p class="panel-subtitle">Preencha os dados para preparar um novo acesso.</p></div></div>
+       <form id="account-create-form">
+        <div class="form-grid">
+         <div class="field"><label for="account-name">Nome completo</label><input id="account-name" autocomplete="name" placeholder="Nome do usuário" disabled></div>
+         <div class="field"><label for="account-email">E-mail</label><input id="account-email" type="email" autocomplete="email" placeholder="usuario@exemplo.com" disabled></div>
+         <div class="field"><label for="account-role">Cargo</label><select id="account-role" disabled><option value="">Selecione o cargo</option><option>Presidente</option><option>Vice-presidente</option><option>Secretário(a)</option><option>Tesoureiro(a)</option><option>Diretor(a)</option><option>Associado(a)</option><option>Outro</option></select></div>
+         <div class="field"><label for="account-pin">PIN temporário</label><input id="account-pin" inputmode="numeric" placeholder="Será gerado pelo sistema seguro" disabled></div>
+        </div>
+        <div class="form-actions"><button type="button" class="primary-btn" disabled><i data-lucide="user-plus"></i> Cadastrar usuário</button></div>
+       </form>
+       <p class="notice" role="status">Cadastro ainda não ativado: a criação de contas precisa ser ligada ao serviço seguro de autenticação. Nenhum usuário será criado por este formulário enquanto estiver desativado.</p>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head"><div><h3>Controle de acesso</h3><p class="panel-subtitle">Gerenciamento individual de contas</p></div></div>
+       <p class="hint">Após a integração, o administrador poderá consultar usuários, liberar ou bloquear acessos e gerar um novo PIN temporário para recuperação. Cada usuário usará seu próprio e-mail e senha em qualquer navegador ou dispositivo.</p>
+       <div class="notice">Lista de contas: aguardando conexão segura.</div>
       </div>
       <div class="panel canva-panel">
        <div class="panel-head"><div><h3>Administrador responsável</h3><p class="panel-subtitle">Responsável principal pelo gerenciamento de acessos</p></div></div>
        <p><strong>ASSAPE — Superadministrador</strong></p>
        <p><i data-lucide="mail"></i> assape.oficial@gmail.com</p>
-       <p class="hint">Somente esta conta deverá receber permissão para criar convites e renovar PINs, após a validação de segurança no servidor.</p>
+       <p class="hint">Somente a conta do superadministrador poderá criar convites, renovar PINs e alterar o estado de acesso.</p>
       </div>
      </section>
      <section id="finance" class="section canva-section" aria-labelledby="finance-title" hidden>
