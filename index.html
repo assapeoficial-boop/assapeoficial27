@@ -272,35 +272,32 @@
       </div>
      </section>
      <section id="accounts" class="section canva-section" aria-labelledby="accounts-title" hidden>
-      <div class="section-head">
-       <div>
-        <h2 id="accounts-title">Gerenciar contas</h2>
-        <p>Cadastro e controle dos acessos individuais da equipe da ASSAPE.</p>
+      <div class="section-head"><div><h2 id="accounts-title">Gerenciar contas</h2><p>Crie convites individuais para a equipe da ASSAPE.</p></div></div>
+      <div class="panel canva-panel">
+       <div class="panel-head"><div><h3>Adicionar usuário</h3><p class="panel-subtitle">O sistema gera um link e um PIN temporário para compartilhar pessoalmente.</p></div></div>
+       <form id="account-create-form">
+        <div class="form-grid">
+         <div class="field"><label for="account-name">Nome completo</label><input id="account-name" autocomplete="name" placeholder="Nome do usuário" required></div>
+         <div class="field"><label for="account-email">E-mail</label><input id="account-email" type="email" autocomplete="email" placeholder="usuario@exemplo.com" required></div>
+         <div class="field"><label for="account-role">Cargo</label><select id="account-role" required><option value="">Selecione o cargo</option><option>Presidente</option><option>Vice-presidente</option><option>Secretário(a)</option><option>Tesoureiro(a)</option><option>Diretor(a)</option><option>Associado(a)</option><option>Outro</option></select></div>
+        </div>
+        <div class="form-actions"><button id="account-create-submit" type="submit" class="primary-btn"><i data-lucide="user-plus"></i> Gerar convite</button></div>
+       </form>
+       <p id="account-create-status" class="notice" role="status" aria-live="polite">Somente o superadministrador pode gerar convites.</p>
+       <div id="account-invite-result" class="notice" hidden>
+        <p><strong>Convite criado. Compartilhe os dados abaixo com o usuário:</strong></p>
+        <p>Link de acesso: <a id="account-invite-link" class="doc-link" href="#" target="_blank" rel="noopener">Abrir convite</a></p>
+        <p>PIN temporário: <strong id="account-invite-pin"></strong></p>
+        <p>Válido por 24 horas.</p>
        </div>
       </div>
       <div class="panel canva-panel">
-       <div class="panel-head"><div><h3>Adicionar usuário</h3><p class="panel-subtitle">Preencha os dados para preparar um novo acesso.</p></div></div>
-       <form id="account-create-form">
-        <div class="form-grid">
-         <div class="field"><label for="account-name">Nome completo</label><input id="account-name" autocomplete="name" placeholder="Nome do usuário" disabled></div>
-         <div class="field"><label for="account-email">E-mail</label><input id="account-email" type="email" autocomplete="email" placeholder="usuario@exemplo.com" disabled></div>
-         <div class="field"><label for="account-role">Cargo</label><select id="account-role" disabled><option value="">Selecione o cargo</option><option>Presidente</option><option>Vice-presidente</option><option>Secretário(a)</option><option>Tesoureiro(a)</option><option>Diretor(a)</option><option>Associado(a)</option><option>Outro</option></select></div>
-         <div class="field"><label for="account-pin">PIN temporário</label><input id="account-pin" inputmode="numeric" placeholder="Será gerado pelo sistema seguro" disabled></div>
-        </div>
-        <div class="form-actions"><button type="button" class="primary-btn" disabled><i data-lucide="user-plus"></i> Cadastrar usuário</button></div>
-       </form>
-       <p class="notice" role="status">Cadastro ainda não ativado: a criação de contas precisa ser ligada ao serviço seguro de autenticação. Nenhum usuário será criado por este formulário enquanto estiver desativado.</p>
-      </div>
-      <div class="panel canva-panel">
-       <div class="panel-head"><div><h3>Controle de acesso</h3><p class="panel-subtitle">Gerenciamento individual de contas</p></div></div>
-       <p class="hint">Após a integração, o administrador poderá consultar usuários, liberar ou bloquear acessos e gerar um novo PIN temporário para recuperação. Cada usuário usará seu próprio e-mail e senha em qualquer navegador ou dispositivo.</p>
-       <div class="notice">Lista de contas: aguardando conexão segura.</div>
+       <div class="panel-head"><div><h3>Controle de acesso</h3><p class="panel-subtitle">Próxima etapa de integração</p></div></div>
+       <p class="hint">Os convites são individuais e expiram em 24 horas. A consulta, o bloqueio e a renovação de PIN serão adicionados após a conclusão dos testes do serviço seguro.</p>
       </div>
       <div class="panel canva-panel">
        <div class="panel-head"><div><h3>Administrador responsável</h3><p class="panel-subtitle">Responsável principal pelo gerenciamento de acessos</p></div></div>
-       <p><strong>ASSAPE — Superadministrador</strong></p>
-       <p><i data-lucide="mail"></i> assape.oficial@gmail.com</p>
-       <p class="hint">Somente a conta do superadministrador poderá criar convites, renovar PINs e alterar o estado de acesso.</p>
+       <p><strong>ASSAPE — Superadministrador</strong></p><p><i data-lucide="mail"></i> assape.oficial@gmail.com</p>
       </div>
      </section>
      <section id="finance" class="section canva-section" aria-labelledby="finance-title" hidden>
@@ -799,6 +796,48 @@
    if(error){message.textContent="Não foi possível verificar sua sessão. Atualize a página.";return}
    showSession(data.session);
   }).catch(()=>{message.textContent="Falha ao conectar com o serviço de login."});
+ })();
+ </script>
+
+ <script>
+ (function(){
+  const form=document.getElementById("account-create-form");
+  if(!form||!window.supabase||!window.supabase.createClient)return;
+  const client=window.supabase.createClient(
+   "https://sleruosyaxqxpuxiptkf.supabase.co",
+   "sb_publishable_fczLdrbc4w2pw6StEsAdgA_OPYZktKl"
+  );
+  const status=document.getElementById("account-create-status");
+  const submit=document.getElementById("account-create-submit");
+  const result=document.getElementById("account-invite-result");
+  form.addEventListener("submit",async function(event){
+   event.preventDefault();
+   status.className="notice";status.textContent="Gerando convite seguro...";
+   result.hidden=true;submit.disabled=true;
+   try{
+    const {data:{session}}=await client.auth.getSession();
+    if(!session)throw new Error("Entre como superadministrador para gerar convites.");
+    const {data,error}=await client.functions.invoke("assape-convites",{
+     body:{
+      action:"create_invite",
+      name:document.getElementById("account-name").value.trim(),
+      email:document.getElementById("account-email").value.trim(),
+      role:document.getElementById("account-role").value
+     }
+    });
+    if(error)throw error;
+    if(!data||!data.success)throw new Error(data?.error||"Não foi possível gerar o convite.");
+    const link=document.getElementById("account-invite-link");
+    link.href=data.link;link.textContent=data.link;
+    document.getElementById("account-invite-pin").textContent=data.pin;
+    result.hidden=false;status.className="notice success";
+    status.textContent="Convite criado. Anote o PIN e compartilhe com o usuário.";
+    form.reset();
+   }catch(error){
+    status.className="notice error";
+    status.textContent=error?.message||"Falha ao gerar convite. Verifique a publicação da função.";
+   }finally{submit.disabled=false}
+  });
  })();
  </script>
 
