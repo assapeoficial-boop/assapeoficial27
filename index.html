@@ -1,16 +1,21 @@
   function renderOrg(){
-    const target=$("org-chart");
-    if(!target)return;
+    const target=$("org-chart"); if(!target)return;
     const users=rowsOf("user").filter(r=>String(r.status||"Ativo").toLowerCase()!=="inativo");
-    if(!users.length){target.innerHTML='<div class="org-empty">Nenhum cargo cadastrado ainda. Cadastre usuários em Administração para montar o Organograma.</div>';return;}
-    const order=["Presidente","Vice-presidente","Assessor Especial","Diretor Administrativo","Diretor Administrativo Adjunto","Diretor Financeiro","Diretor Financeiro Adjunto"];
-    const sorted=[...users].sort((a,b)=>{const ai=order.indexOf(a.role),bi=order.indexOf(b.role);return (ai<0?99:ai)-(bi<0?99:bi)||String(a.title||"").localeCompare(String(b.title||""),"pt-BR")});
-    const levels=[];sorted.forEach(r=>{const key=order.includes(r.role)?order.indexOf(r.role):order.length;let level=levels.find(x=>x.key===key);if(!level){level={key,items:[]};levels.push(level)}level.items.push(r)});
-    levels.sort((a,b)=>a.key-b.key);
-    target.innerHTML=levels.map((level,index)=>{
-      const cards=level.items.map(r=>'<div class="org-node"><div class="org-role">'+esc(r.role||"Cargo")+'</div><div class="org-name">'+esc(r.title||"Sem nome")+'</div>'+(r.email?'<div class="org-email">'+esc(r.email)+'</div>':'')+'</div>').join("");
-      return (index?'<div class="org-connector" aria-hidden="true"></div>':"")+'<div class="org-level">'+cards+'</div>';
-    }).join("");
+    const find=role=>users.find(r=>String(r.role||"").trim().toLowerCase()===role.toLowerCase());
+    const card=(role,r)=>r?'<div class="org-card"><div class="org-role">'+esc(role)+'</div><div class="org-name">'+esc(r.title||"Sem nome")+'</div></div>':"";
+    const president=find("Presidente"), vice=find("Vice-presidente"), assessor=find("Assessor");
+    const admin=find("Diretor administrador"), adjAdmin=find("Adjunto administrador");
+    const finance=find("Diretor Financeiro"), adjFinance=find("Adjunto financeiro");
+    if(!users.length){target.innerHTML='<div class="org-empty">Nenhum cargo cadastrado ainda.</div>';return;}
+    target.innerHTML=
+      '<div class="org-row">'+card("Presidente",president)+'</div>'+
+      '<div class="org-line"></div>'+
+      '<div class="org-row">'+card("Vice-presidente",vice)+card("Assessor",assessor)+'</div>'+
+      '<div class="org-spacer"></div>'+
+      '<div class="org-columns">'+
+        '<div class="org-column">'+card("Diretor administrador",admin)+'<div class="org-line"></div>'+card("Adjunto administrador",adjAdmin)+'</div>'+
+        '<div class="org-column">'+card("Diretor Financeiro",finance)+'<div class="org-line"></div>'+card("Adjunto financeiro",adjFinance)+'</div>'+
+      '</div>';
   }
   let editingDue=null,historyMember=null;
   function dueMember(r){return r.owner||r.title}
