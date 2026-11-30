@@ -697,96 +697,9 @@
 </script>
 
  <style>
-#assape-lock{position:fixed;inset:0;z-index:999999;background:linear-gradient(135deg,#173c2b,#244d38 60%,#10291d);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif}
-#assape-lock .box{background:#fff;color:#17231b;width:min(420px,100%);padding:30px;border-radius:18px;box-shadow:0 20px 60px #0005}
-#assape-lock h2{margin:0 0 8px;text-align:center}#assape-lock p{color:#56645b;text-align:center;margin:0 0 22px}
-#assape-lock input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #ccd5ce;border-radius:9px;margin:7px 0 14px;font-size:16px}
-#assape-lock button{width:100%;padding:12px;border:0;border-radius:9px;background:#24543c;color:#fff;font-weight:700;cursor:pointer}
-#assape-lock .msg{font-size:13px;color:#a33;text-align:center;min-height:18px;margin:10px 0 0}
-#assape-logout{position:fixed;right:16px;bottom:16px;z-index:99999;background:#24543c;color:#fff;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;box-shadow:0 3px 12px #0003}
+/* Acesso público: o painel abre diretamente em qualquer navegador. */
+#assape-lock,#assape-logout,#assape-users-btn,#assape-users-modal{display:none!important}
 </style>
-<div id="assape-lock" style="display:none"><div class="box"><h2>ASSAPE</h2><p>Sistema de Gestão · Acesso restrito</p><form id="assape-lock-form"><label for="assape-lock-email">Usuário / E-mail</label><input id="assape-lock-email" type="email" autocomplete="username" value="" required placeholder="Digite seu e-mail"><label for="assape-lock-pass">Senha</label><input id="assape-lock-pass" type="password" autocomplete="current-password" required placeholder="Digite sua senha ou PIN"><button id="assape-lock-submit" type="submit">Entrar</button><div class="msg" id="assape-lock-msg"></div></form></div></div>
-<button id="assape-logout" style="display:none" type="button">Sair</button>
-<script>
-(()=>{const KEY='assape_local_password_v1',SESSION='assape_local_session_v1',ADMIN='assape.oficial@gmail.com',lock=document.getElementById('assape-lock'),form=document.getElementById('assape-lock-form'),email=document.getElementById('assape-lock-email'),pass=document.getElementById('assape-lock-pass'),msg=document.getElementById('assape-lock-msg'),logout=document.getElementById('assape-logout');function show(){lock.style.display='flex';logout.style.display='none';document.body.style.overflow='hidden';email.value='';pass.value='';msg.textContent=''}function unlock(userEmail){lock.style.display='none';logout.style.display='block';document.body.style.overflow='';localStorage.setItem(SESSION,(userEmail||'').toLowerCase());window.assapeCurrentEmail=(userEmail||'').toLowerCase();document.dispatchEvent(new Event('assape-session-change'))}const savedSession=(localStorage.getItem(SESSION)||'').toLowerCase();if(savedSession&&savedSession!=='1'){unlock(savedSession)}else{localStorage.removeItem(SESSION);show()}form.addEventListener('submit',e=>{e.preventDefault();const typedEmail=email.value.trim().toLowerCase(),v=pass.value;if(!typedEmail){msg.textContent='Digite seu e-mail.';return}if(typedEmail===ADMIN){const saved=localStorage.getItem(KEY);if(!saved){msg.textContent='A conta do Superadministrador não pode ser criada nesta tela. Configure a autenticação administrativa antes do primeiro acesso.';return}if(v===saved){unlock(typedEmail)}else msg.textContent='Senha incorreta.';return}let users=[];try{users=JSON.parse(localStorage.getItem('assape_users_demo_v1')||'[]')}catch{}const account=users.find(u=>(u.email||'').toLowerCase()===typedEmail);if(!account){msg.textContent='E-mail não cadastrado. Somente o Superadministrador pode criar contas.';return}if(account.status==='Desativado'){msg.textContent='Esta conta está desativada. Procure o administrador.';return}if(v===account.pin){unlock(typedEmail)}else msg.textContent='PIN incorreto. Se esqueceu, peça ao administrador para gerar um novo PIN.'});logout.addEventListener('click',()=>{localStorage.removeItem(SESSION);window.assapeCurrentEmail='';document.dispatchEvent(new Event('assape-session-change'));show()})})();
-
-  // Anotações e Organograma — persistência local deste navegador
-  const NOTES_KEY='assape_notes_v1',ORG_KEY='assape_org_v1';let editingNoteId=null;
-  const readNotes=()=>{try{const v=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}};
-  const saveNotes=arr=>localStorage.setItem(NOTES_KEY,JSON.stringify(arr));
-  function renderNotes(){const list=$('notes-list');if(!list)return;const q=($('notes-search').value||'').toLowerCase().trim(),cat=$('notes-category').value;const arr=readNotes().filter(n=>(!cat||n.category===cat)&&(!q||`${n.title} ${n.content} ${n.category}`.toLowerCase().includes(q))).sort((a,b)=>String(b.updatedAt||b.createdAt).localeCompare(String(a.updatedAt||a.createdAt)));if(!arr.length){list.innerHTML=empty('Nenhuma anotação encontrada.');return}list.innerHTML=arr.map(n=>`<article class="note-card"><h3>${esc(n.title)}</h3><div class="note-meta"><span>${esc(n.category)}</span><span>Atualizada: ${esc(new Date(n.updatedAt||n.createdAt).toLocaleString('pt-BR'))}</span></div><p>${esc(n.content)}</p><div class="note-actions"><button type="button" data-note-edit="${esc(n.id)}">Editar</button><button type="button" class="danger" data-note-delete="${esc(n.id)}">Excluir</button></div></article>`).join('')}
-  function openNote(n=null){editingNoteId=n?.id||null;$('note-editor-title').textContent=n?'Editar anotação':'Nova anotação';$('note-title').value=n?.title||'';$('note-category-edit').value=n?.category||'Reunião';$('note-content').value=n?.content||'';$('note-editor').hidden=false;$('note-title').focus()}
-  function closeNote(){$('note-editor').hidden=true;$('note-form').reset();editingNoteId=null}
-  const ORG_ROLES=['Presidente','Vice-presidente','Assessor Especial','Diretor Administrativo','Diretor Administrativo Adjunto','Diretor Financeiro','Diretor Financeiro Adjunto'];
-  // Organograma ligado diretamente aos registros de Administração (tipo user).
-  // Mostra o ocupante ativo de cada cargo; não exige cadastro duplicado.
-  function renderOrg(){
-    const chart=$('org-chart');if(!chart)return;
-    const adminUsers=rowsOf('user').filter(u=>(u.status||'Ativo')==='Ativo');
-    const initials=name=>String(name||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'•';
-    const card=(role,cls='')=>{
-      const person=adminUsers.find(u=>String(u.role||'').trim().toLowerCase()===role.toLowerCase());
-      const name=person?esc(person.title||person.name||'Nome não informado'):'Cargo sem responsável ativo';
-      return `<article class="org-card ${cls}"><div class="org-avatar">${initials(person?person.title||person.name:'')}</div><div class="org-role">${esc(role)}</div><div class="org-name ${person?'':'empty'}">${name}</div></article>`;
-    };
-    chart.innerHTML=`<div class="org-tree">
-      ${card(ORG_ROLES[0],'top')}
-      <div class="org-connector v long"></div>
-      <div class="org-support-row">${card(ORG_ROLES[1],'second')}${card(ORG_ROLES[2],'advisor')}</div>
-      <div class="org-connector v long"></div>
-      <div class="org-branch-row">
-        <div class="org-branch">${card(ORG_ROLES[3],'director')}<div class="org-connector v"></div>${card(ORG_ROLES[4],'deputy')}</div>
-        <div class="org-branch">${card(ORG_ROLES[5],'director')}<div class="org-connector v"></div>${card(ORG_ROLES[6],'deputy')}</div>
-      </div>
-      <div class="org-legend"><span><i class="gold"></i> Assessoramento</span><span><i class="green"></i> Diretoria</span><span><i class="muted"></i> Cargo sem responsável ativo</span></div>
-    </div>`;
-  }
-  $('note-new').addEventListener('click',()=>openNote());$('note-cancel').addEventListener('click',closeNote);$('note-form').addEventListener('submit',e=>{e.preventDefault();const title=$('note-title').value.trim(),content=$('note-content').value.trim();if(!title||!content)return;const arr=readNotes(),now=new Date().toISOString(),note={id:editingNoteId||('note-'+(crypto.randomUUID?.()||Date.now())),title,category:$('note-category-edit').value,content,createdAt:editingNoteId?(arr.find(n=>n.id===editingNoteId)?.createdAt||now):now,updatedAt:now};if(editingNoteId){const i=arr.findIndex(n=>n.id===editingNoteId);if(i>=0)arr[i]=note}else arr.unshift(note);saveNotes(arr);closeNote();renderNotes();notify('Anotação salva.','success')});$('notes-search').addEventListener('input',renderNotes);$('notes-category').addEventListener('change',renderNotes);$('notes-list').addEventListener('click',e=>{const edit=e.target.closest('[data-note-edit]'),del=e.target.closest('[data-note-delete]');if(edit){const n=readNotes().find(x=>x.id===edit.dataset.noteEdit);if(n)openNote(n)}else if(del){const id=del.dataset.noteDelete;if(confirm('Excluir esta anotação?')){saveNotes(readNotes().filter(n=>n.id!==id));renderNotes();notify('Anotação excluída.','success')}}});renderNotes();renderOrg();
-</script>
-
-
-<style>
-#assape-users-btn{position:fixed;right:16px;bottom:68px;z-index:99999;background:#173f2c;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px #0003;display:none}
-#assape-users-modal{display:none;position:fixed;inset:0;background:#0008;z-index:100000;align-items:center;justify-content:center;padding:16px;font-family:Arial,sans-serif}
-#assape-users-card{background:#fff;color:#18231b;width:min(960px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 12px 40px #0004}
-#assape-users-card input,#assape-users-card select{padding:10px;border:1px solid #cbd5ce;border-radius:8px;width:100%;box-sizing:border-box;margin:4px 0 10px}
-#assape-users-card button{border:0;border-radius:8px;padding:9px 12px;cursor:pointer;font-weight:600;margin:3px}
-#assape-users-card .primary{background:#1c5638;color:white} #assape-users-card .muted{background:#e7eee9;color:#203b2c} #assape-users-card .danger{background:#fce6e6;color:#8b2020}
-#assape-users-table{width:100%;border-collapse:collapse;font-size:14px}#assape-users-table th,#assape-users-table td{padding:9px;border-bottom:1px solid #e5e9e6;text-align:left;vertical-align:top}
-@media(max-width:650px){#assape-users-table{font-size:12px}#assape-users-table th,#assape-users-table td{padding:5px}#assape-users-card{padding:12px}}
-</style>
-<button id="assape-users-btn" type="button">👥 Usuários e contas</button>
-<div id="assape-users-modal" role="dialog" aria-modal="true" aria-label="Gerenciamento de contas">
- <div id="assape-users-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Usuários e contas</h2><button class="muted" id="assape-users-close">Fechar ✕</button></div>
-  <p style="margin:8px 0;color:#526458">Cadastro por e-mail; o sistema gera um PIN inicial que o administrador entrega pessoalmente ou por mensagem. Não precisa enviar e-mail.</p>
-  <div style="background:#edf5ef;padding:12px;border-radius:10px;margin:12px 0"><strong>Administrador principal</strong><br>assape.oficial@gmail.com · Superadministrador · Ativo</div>
-  <h3>Adicionar usuário</h3>
-  <form id="assape-user-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end">
-   <label>Nome completo<input id="assape-new-name" required placeholder="Nome da pessoa"></label>
-   <label>E-mail<input id="assape-new-email" type="email" required placeholder="email@exemplo.com"></label>
-   <label>Perfil<select id="assape-new-role"><option>Presidente</option><option>Vice-presidente</option><option>Assessor Especial</option><option>Diretor Administrativo</option><option>Diretor Administrativo Adjunto</option><option>Diretor Financeiro</option><option>Diretor Financeiro Adjunto</option><option>Usuário</option></select></label>
-   <button class="primary" type="submit">Criar conta e gerar PIN</button>
-  </form>
-  <h3>Contas cadastradas</h3><div style="overflow:auto"><table id="assape-users-table"><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
-  <p style="font-size:12px;color:#69776e;margin-top:12px">Protótipo: lista e PIN ficam salvos neste navegador. PINs não estão conectados ao login real e não devem ser usados para dados sensíveis. Em uso real, implementar autenticação segura no servidor.</p>
- </div>
-</div>
-<script>
-(()=>{
- const KEY='assape_users_demo_v1'; const btn=document.getElementById('assape-users-btn'),modal=document.getElementById('assape-users-modal'),tbody=modal.querySelector('tbody'),form=document.getElementById('assape-user-form');
- const admin={name:'Administrador principal',email:'assape.oficial@gmail.com',role:'Superadministrador',status:'Ativo',locked:true};const ADMIN_EMAIL='assape.oficial@gmail.com';function isSuperAdmin(){return (localStorage.getItem('assape_local_session_v1')||'').toLowerCase()===ADMIN_EMAIL}
- function getUsers(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
- function save(u){localStorage.setItem(KEY,JSON.stringify(u))}
- function newPin(){return String(Math.floor(100000+Math.random()*900000))}
- function render(){const users=getUsers();tbody.innerHTML='';[admin,...users].forEach((u,i)=>{const tr=document.createElement('tr');for(const val of [u.name,u.email,u.role,u.status]){const td=document.createElement('td');td.textContent=val;tr.appendChild(td)}const td=document.createElement('td');if(!u.locked){const pinBtn=document.createElement('button');pinBtn.className='muted';pinBtn.textContent='Mostrar PIN';pinBtn.onclick=()=>alert('PIN atual de '+u.name+': '+(u.pin||'Não definido')+'\nInforme este PIN diretamente à pessoa.');td.appendChild(pinBtn);const reset=document.createElement('button');reset.className='muted';reset.textContent='Gerar novo PIN';reset.onclick=()=>{const arr=getUsers();const user=arr[i-1];user.pin=newPin();user.status='PIN renovado';save(arr);render();alert('Novo PIN de '+u.name+': '+user.pin+'\nPasse este PIN à pessoa. Ela deverá alterar o PIN ao entrar (quando o login real for implementado).')};td.appendChild(reset);const toggle=document.createElement('button');toggle.className='muted';toggle.textContent=u.status==='Desativado'?'Ativar':'Desativar';toggle.onclick=()=>{const arr=getUsers();arr[i-1].status=u.status==='Desativado'?'Ativo':'Desativado';save(arr);render()};td.appendChild(toggle);const del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir conta de '+u.name+'?')){const arr=getUsers();arr.splice(i-1,1);save(arr);render()}};td.appendChild(del)}else td.textContent='Conta protegida';tr.appendChild(td);tbody.appendChild(tr)})}
- function updateAdminVisibility(){const allowed=isSuperAdmin();btn.style.display=allowed?'block':'none';if(!allowed)modal.style.display='none'}document.addEventListener('assape-session-change',updateAdminVisibility);updateAdminVisibility();btn.addEventListener('click',()=>{if(!isSuperAdmin()){alert('Apenas o Superadministrador pode acessar Usuários e contas.');modal.style.display='none';return}render();modal.style.display='flex'});document.getElementById('assape-users-close').onclick=()=>modal.style.display='none';modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
- form.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('assape-new-name').value.trim(),email=document.getElementById('assape-new-email').value.trim().toLowerCase(),role=document.getElementById('assape-new-role').value;if(!name||!email)return;const arr=getUsers();if(email==='assape.oficial@gmail.com'||arr.some(x=>x.email===email)){alert('Este e-mail já está cadastrado.');return}const pin=newPin();arr.push({name,email,role,status:'PIN inicial gerado',pin,locked:false,createdAt:new Date().toISOString()});save(arr);form.reset();render();alert('Conta criada!\n\nNome: '+name+'\nE-mail: '+email+'\nPIN inicial: '+pin+'\n\nPasse o PIN à pessoa. O envio por e-mail não é necessário.');});
- // Visibilidade exclusiva pelo e-mail de Superadministrador. Nunca usar o botão Sair como critério.
- function syncVisibility(){const current=(localStorage.getItem('assape_local_session_v1')||'').trim().toLowerCase();btn.style.display=current===ADMIN_EMAIL?'block':'none';if(current!==ADMIN_EMAIL)modal.style.display='none'}
- syncVisibility();document.addEventListener('assape-session-change',syncVisibility);window.addEventListener('storage',syncVisibility);
-})();
-</script>
 
 </body>
 </html>
