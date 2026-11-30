@@ -566,6 +566,15 @@
     const docs=rowsOf("document").filter(r=>(!$("archive-category").value||r.category===$("archive-category").value)&&(!$("archive-status").value||r.status===$("archive-status").value)&&matches(r,term("archive-search"),["title","category","description"]));
     $("archive-count").textContent=`${docs.length} registros`;$("archive-list").innerHTML=table(docs,"document",true);renderNotes();renderOrg();icons();
   }
+  function renderNotes(){
+    const target=$("notes-list");
+    if(!target)return;
+    const category=$("notes-category")?.value||"";
+    const search=String($("notes-search")?.value||"").trim().toLowerCase();
+    const notes=rowsOf("note").filter(r=>(!category||r.category===category)&&(!search||String(r.title||"").toLowerCase().includes(search)||String(r.description||r.content||"").toLowerCase().includes(search)));
+    if(!notes.length){target.innerHTML=empty("Nenhuma anotação encontrada.");return;}
+    target.innerHTML=notes.map(r=>'<div class="panel canva-panel" style="margin-bottom:12px"><div class="panel-head"><div><h3>'+esc(r.title||"Sem título")+'</h3><p class="panel-subtitle">'+esc(r.category||"Outra")+(r.date?' · '+dateText(r.date):"")+'</p></div></div><div>'+esc(r.description||r.content||"")+'</div></div>').join("");
+  }
   function renderOrg(){
     const target=$("org-chart");
     if(!target)return;
