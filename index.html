@@ -75,7 +75,7 @@
     </div>
     <p class="nav-label">Área de gestão</p>
     <nav aria-label="Navegação principal" class="canva-menu">
-     <button type="button" class="nav-btn canva-button active" data-section="overview" aria-current="page"><i data-lucide="layout-dashboard"></i> Visão geral</button> <button type="button" class="nav-btn canva-button" data-section="activities"><i data-lucide="clipboard-list"></i> Atividades</button> <button type="button" class="nav-btn canva-button" data-section="agenda"><i data-lucide="calendar-days"></i> Agenda</button> <button type="button" class="nav-btn canva-button" data-section="members"><i data-lucide="users"></i> Associados</button> <button type="button" class="nav-btn canva-button" data-section="admin"><i data-lucide="settings"></i> Administração</button> <button type="button" class="nav-btn canva-button" data-section="finance"><i data-lucide="wallet"></i> Financeiro</button> <button type="button" class="nav-btn canva-button" data-section="archive"><i data-lucide="folder-open"></i> Arquivo</button> <button type="button" class="nav-btn canva-button" data-section="notes"><i data-lucide="notebook-pen"></i> Anotações</button> <button type="button" class="nav-btn canva-button" data-section="org"><i data-lucide="network"></i> Organograma</button>
+     <button type="button" class="nav-btn canva-button active" data-section="overview" aria-current="page"><i data-lucide="layout-dashboard"></i> Visão geral</button> <button type="button" class="nav-btn canva-button" data-section="activities"><i data-lucide="clipboard-list"></i> Atividades</button> <button type="button" class="nav-btn canva-button" data-section="agenda"><i data-lucide="calendar-days"></i> Agenda</button> <button type="button" class="nav-btn canva-button" data-section="members"><i data-lucide="users"></i> Associados</button> <button type="button" class="nav-btn canva-button" data-section="admin"><i data-lucide="settings"></i> Administração</button> <button type="button" class="nav-btn canva-button" data-section="accounts"><i data-lucide="user-round-cog"></i> Gerenciar contas</button> <button type="button" class="nav-btn canva-button" data-section="finance"><i data-lucide="wallet"></i> Financeiro</button> <button type="button" class="nav-btn canva-button" data-section="archive"><i data-lucide="folder-open"></i> Arquivo</button> <button type="button" class="nav-btn canva-button" data-section="notes"><i data-lucide="notebook-pen"></i> Anotações</button> <button type="button" class="nav-btn canva-button" data-section="org"><i data-lucide="network"></i> Organograma</button>
     </nav>
     <div class="sidebar-bottom">Organização, inclusão e fortalecimento da comunidade surda no Sertão do Araripe.</div>
    </aside>
@@ -269,6 +269,25 @@
         </div>
         <div id="admin-tasks-list"></div>
        </div>
+      </div>
+     </section>
+     <section id="accounts" class="section canva-section" aria-labelledby="accounts-title" hidden>
+      <div class="section-head">
+       <div>
+        <h2 id="accounts-title">Gerenciar contas</h2>
+        <p>Área reservada para convites individuais, PINs temporários e controle de acesso dos usuários.</p>
+       </div>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head"><div><h3>Contas e convites</h3><p class="panel-subtitle">Acesso controlado pelo superadministrador</p></div></div>
+       <p class="hint">O gerenciamento seguro de contas será ativado após a publicação e integração da função de convites no Supabase. Até lá, não compartilhe PINs nem utilize este painel para criar acessos.</p>
+       <div class="notice" role="status">Convites e geração de PIN: aguardando integração segura com o Supabase.</div>
+      </div>
+      <div class="panel canva-panel">
+       <div class="panel-head"><div><h3>Administrador responsável</h3><p class="panel-subtitle">Responsável principal pelo gerenciamento de acessos</p></div></div>
+       <p><strong>ASSAPE — Superadministrador</strong></p>
+       <p><i data-lucide="mail"></i> assape.oficial@gmail.com</p>
+       <p class="hint">Somente esta conta deverá receber permissão para criar convites e renovar PINs, após a validação de segurança no servidor.</p>
       </div>
      </section>
      <section id="finance" class="section canva-section" aria-labelledby="finance-title" hidden>
@@ -485,7 +504,7 @@
     if(state.deletingId!==null)return;
     state.rows=incoming;state.loaded=true;state.loadError=false;render();
   }
-  const sections={overview:"Visão geral",activities:"Atividades",agenda:"Agenda",members:"Associados",admin:"Administração",finance:"Financeiro",archive:"Arquivo",notes:"Anotações",org:"Organograma"};
+  const sections={overview:"Visão geral",activities:"Atividades",agenda:"Agenda",members:"Associados",admin:"Administração",accounts:"Gerenciar contas",finance:"Financeiro",archive:"Arquivo",notes:"Anotações",org:"Organograma"};
   const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const dateText=value=>{if(!value)return "Sem data";const d=new Date(value+"T12:00:00");return Number.isNaN(d.getTime())?"Sem data":new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"short",year:"numeric"}).format(d)};
   const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
