@@ -835,7 +835,14 @@
     form.reset();
    }catch(error){
     status.className="notice error";
-    status.textContent=error?.message||"Falha ao gerar convite. Verifique a publicação da função.";
+    let detail=error?.message||"Falha ao gerar convite.";
+    try{
+     if(error?.context&&typeof error.context.json==="function"){
+      const body=await error.context.json();
+      detail=body?.error||body?.message||detail;
+     }
+    }catch(_){}
+    status.textContent=detail;
    }finally{submit.disabled=false}
   });
  })();
