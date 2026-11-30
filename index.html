@@ -696,10 +696,82 @@
   (async()=>{icons();render();notify('Abrindo armazenamento local...');try{if(!window.dataSdk)throw new Error('armazenamento local indisponível');const result=await window.dataSdk.init({onDataChanged:reconcileMembers});if(!result?.isOk)throw new Error('Falha na inicialização local');const fresh=await window.dataSdk.getAll();if(fresh?.isOk&&Array.isArray(fresh.data))reconcileMembers(fresh.data);state.ready=true;state.loaded=true;notify('Armazenamento local pronto.','success');render()}catch(err){/* Não bloqueia o formulário: ativa modo local em memória se o navegador impedir armazenamento. */state.ready=true;state.loaded=true;state.loadError=false;notify('Modo local temporário ativado. Cadastros podem não permanecer após fechar o navegador.','error');render()}})();
 </script>
 
+ 
  <style>
-/* Acesso público: o painel abre diretamente em qualquer navegador. */
-#assape-lock,#assape-logout,#assape-users-btn,#assape-users-modal{display:none!important}
-</style>
+  body:not(.assape-authenticated) .app{display:none!important}
+  #assape-login{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:#f3f4f6}
+  #assape-login[hidden]{display:none!important}
+  .assape-login-card{width:min(100%,420px);background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:30px;box-shadow:0 15px 45px rgba(15,23,42,.12)}
+  .assape-login-card h1{margin:0 0 8px;color:#174b3b;font-size:25px}
+  .assape-login-card p{margin:0 0 22px;color:#6b7280;line-height:1.5}
+  .assape-login-card label{display:block;margin:14px 0 7px}
+  .assape-login-card input{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px}
+  .assape-login-card button{width:100%;margin-top:18px;padding:12px;border:0;border-radius:8px;background:#174b3b;color:white;font-weight:700}
+  #assape-login-message{min-height:20px;margin-top:12px;color:#b91c1c;font-size:13px}
+  #assape-logout{position:fixed;right:18px;top:18px;z-index:1000;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#174b3b;padding:9px 12px;font-weight:700}
+  #assape-logout[hidden]{display:none!important}
+ </style>
+ <section id="assape-login" aria-label="Acesso à ASSAPE">
+  <form class="assape-login-card" id="assape-login-form">
+   <h1>ASSAPE</h1>
+   <p>Entre com o e-mail e a senha da sua conta autorizada.</p>
+   <label for="assape-email">E-mail</label>
+   <input id="assape-email" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com">
+   <label for="assape-password">Senha</label>
+   <input id="assape-password" type="password" autocomplete="current-password" required placeholder="Sua senha">
+   <button id="assape-login-submit" type="submit">Entrar</button>
+   <div id="assape-login-message" role="alert" aria-live="polite"></div>
+  </form>
+ </section>
+ <button id="assape-logout" type="button" hidden>Sair da conta</button>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script>
+ (function(){
+  const SUPABASE_URL="https://sleruosyaxqxpuxiptkf.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY="sb_publishable_fczLdrbc4w2pw6StEsAdgA_OPYZktKl";
+  const login=document.getElementById("assape-login");
+  const form=document.getElementById("assape-login-form");
+  const message=document.getElementById("assape-login-message");
+  const submit=document.getElementById("assape-login-submit");
+  const logout=document.getElementById("assape-logout");
+  if(!window.supabase||!window.supabase.createClient){
+   message.textContent="Não foi possível carregar o serviço de autenticação. Atualize a página.";
+   return;
+  }
+  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  function showSession(session){
+   const authenticated=!!session;
+   document.body.classList.toggle("assape-authenticated",authenticated);
+   login.hidden=authenticated;
+   logout.hidden=!authenticated;
+  }
+  form.addEventListener("submit",async function(event){
+   event.preventDefault();message.textContent="Verificando acesso...";
+   submit.disabled=true;submit.textContent="Entrando...";
+   try{
+    const {data,error}=await client.auth.signInWithPassword({
+     email:document.getElementById("assape-email").value.trim(),
+     password:document.getElementById("assape-password").value
+    });
+    if(error)throw error;
+    showSession(data.session);
+   }catch(error){
+    message.textContent=error?.message==="Invalid login credentials"?"E-mail ou senha incorretos.":"Não foi possível entrar. Confira o e-mail e a senha e tente novamente.";
+   }finally{submit.disabled=false;submit.textContent="Entrar"}
+  });
+  logout.addEventListener("click",async function(){
+   logout.disabled=true;
+   const {error}=await client.auth.signOut();
+   logout.disabled=false;
+   if(error)message.textContent="Não foi possível sair da conta. Tente novamente.";
+  });
+  client.auth.onAuthStateChange((_event,session)=>showSession(session));
+  client.auth.getSession().then(({data,error})=>{
+   if(error){message.textContent="Não foi possível verificar sua sessão. Atualize a página.";return}
+   showSession(data.session);
+  }).catch(()=>{message.textContent="Falha ao conectar com o serviço de login."});
+ })();
+ </script>
 
 </body>
 </html>
